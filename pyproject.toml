@@ -1,0 +1,17 @@
+[build-system]
+requires = ["maturin>=1.9,<2"]
+build-backend = "maturin"
+
+[project]
+name = "emlx-local-lab"
+dynamic = ["version"]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26"]
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+description = "Provisional CPU rotation bindings for EMLX research"
+
+[tool.maturin]
+manifest-path = "crates/emlx-python/Cargo.toml"
+python-source = "python"
+module-name = "emlx_local_lab._native"

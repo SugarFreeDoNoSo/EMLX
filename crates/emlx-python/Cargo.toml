@@ -1,0 +1,15 @@
+[package]
+name = "emlx-local-lab"
+version = "0.1.1-dev.2"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "_native"
+crate-type = ["cdylib"]
+
+[dependencies]
+emlx-core = { path = "../emlx-core" }
+numpy = "0.25"
+pyo3 = { version = "0.25", features = ["extension-module"] }

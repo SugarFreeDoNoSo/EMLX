@@ -1,0 +1,2 @@
+{"backend": "emlx", "dtype": "float32", "steps": 2049, "channels": 32, "before_kib": 26860, "peak_kib": 29492}
+{"backend": "torch", "dtype": "float32", "steps": 2049, "channels": 32, "before_kib": 281284, "peak_kib": 311824}
