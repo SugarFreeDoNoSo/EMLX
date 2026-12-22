@@ -1,6 +1,19 @@
-# Próximos cambios independientes
-1. Completado en dev2 · contrato NumPy y continuidad por bloques. Véase changes/stabilize-numpy-api.
-2. Diseñar backward para entradas, estado y parámetros. Exigir gradcheck en FP64 frente a diferencias centrales.
-3. Comparar Rust y PyTorch solo tras validar la misma recurrencia, precisión, entradas, gradientes y salidas. Separar costes de conversión.
-4. Entrenamiento reproducible con pérdida, semillas y datos de validación.
-5. GPU tras comprobar paridad de forward y backward con CPU y medir transferencias.
+# Orden de trabajo en OpenSpec
+
+El [registro de hitos](../ROADMAP.md) define estado y aceptación. Esta página determina qué debe estar listo antes de abrir cada cambio. Los códigos de protocolo se definen en la [matriz](../benchmarks/MATRIX.md).
+
+| Trabajo | Requiere | Motivo |
+|---|---|---|
+| M1 → M4 | [Integración CPU](changes/add-cpu-wheel/tasks.md) → [contrato NumPy](changes/stabilize-numpy-api/tasks.md) | La interfaz conserva la precisión del núcleo. |
+| M0 | M1 y M4 | Reproducir en paralelo y documentar las diferencias entre sistemas. |
+| M3 | M4 | Acordar primero la interfaz del gradiente y el oráculo G. |
+| M7 | M3 | Medir C una vez verificados ambos sentidos. |
+| M10 | M7 | Añadir la actualización del optimizador en T. |
+| M11 | M3 | Extender la semántica de un canal antes de medir el caso multicanal. |
+| M5 | M10 y M11 | Comparar D con el control CPU por canales y con el paso de entrenamiento. |
+| M2 | M1 | Línea matemática independiente del camino crítico. |
+| M6 | M10 y M11 | Fijar el presupuesto del modelo antes de elegir dispositivo. |
+| M8 | M11 | Congelar el contrato tensorial antes de exponerlo por C. |
+| M9 | M5 y M6 | Medir escalado a partir de una referencia de un trabajador. |
+
+En cada cambio futuro, definir propuesta, diseño, especificación, tareas y criterios antes de implementar. El [cambio de organización](changes/organize-research-roadmap/tasks.md) cierra solo documentación. Validar desde la raíz con `openspec validate --changes --strict`. Conservar los errores y casos omitidos junto a los resultados.
