@@ -1,29 +1,28 @@
-# EMLX vs PyTorch: primera prueba CPU
-Fuente EMLX 0.1.0, 8ae8c01d7c35c3a1e530cc2f018c74862f4bbd70.
-Desde la carpeta emlx, con Python 3.12 y un entorno aislado:
+# Benchmarks de EMLX
+
+La [matriz nativa propuesta](MATRIX.md) define las próximas comparaciones de [la hoja de ruta](../ROADMAP.md). Los datos de esta carpeta son controles históricos de CPU sobre el scan escalar de segundo orden de [la referencia NumPy](../reference/emlx_scan.py), basado en EMLX 0.1.0, archivo de origen `8ae8c01d7c35c3a1e530cc2f018c74862f4bbd70`.
+
+| Evidencia disponible | Diseño | Alcance |
+|---|---|---|
+| [Primera comparación](results-cpu.json) | NumPy por bloques y gradiente manual frente a PyTorch eager secuencial con autograd. 257 y 2049 pasos × 32 canales, FP32 y FP64, 7 repeticiones alternadas. | Los 4 casos pasan su control numérico. Cambian algoritmo y motor de gradientes. |
+| [Memoria](results-rss.jsonl) | Dos procesos Linux, 2049 pasos × 32 canales FP32. | RSS inicial y pico en KiB. Incluye imports y runtimes. |
+| [Pares iniciales](results-paired-cpu.json) y [repetición](results-paired-repeat.json) | Ambos usan bloques de 256 y gradiente manual con reducciones FP64. 2049 × 32 y 32000 × 128, FP32 y FP64. | En cada archivo pasan 4/4 casos con 10 pares por caso. Se conservan las muestras individuales. |
+
+El control pareado usa un hilo, dos calentamientos y orden balanceado aleatorio con semilla 2026. Los tensores se preparan antes del cronómetro. Se miden juntos forward y gradiente manual. PyTorch usa modo de inferencia. Invertir un eje puede copiar datos donde NumPy usa vistas. Los resultados no estiman el rendimiento de la rotación Rust, un optimizador, una GPU ni un modelo de lenguaje.
+
+## Reproducción histórica opcional
+
+Desde la raíz, en un entorno aislado de Python 3.12. Las versiones son las registradas en los archivos. Comprobar disponibilidad para la plataforma antes de instalar. Los scripts imprimen resultados. Guardar nuevas salidas por separado para preservar el registro original.
+
 ```sh
 python -m pip install numpy==2.3.5
 python -m pip install torch==2.16.0+cpu --index-url https://download.pytorch.org/whl/cpu
 python benchmarks/compare_torch_cpu.py
-# RSS (solo Linux):
+# Solo Linux
 python benchmarks/measure_peak_rss.py emlx
 python benchmarks/measure_peak_rss.py torch
-```
-Se usan los mismos coeficientes, entradas, gradiente aguas arriba, semilla, estado inicial y precisión nominal. EMLX ejecuta su referencia NumPy por bloques con gradiente manual y reducciones FP64; PyTorch ejecuta la recurrencia secuencial en eager con autograd. Se cronometra cálculo de salidas y gradientes, incluida la preparación de cada ejecución, con calentamiento y siete repeticiones en orden alternado a un hilo. No hay paso del optimizador ni entrenamiento de un LLM.
-Los resultados miden estas dos implementaciones, no los límites de PyTorch, ni un backend Rust, ni GPU, ni el ThinkPad. El RSS es pico del proceso Linux en ejecuciones separadas; incluye imports y sus runtimes. Siguiente control: implementar el mismo scan por bloques en PyTorch para separar estrategia algorítmica de coste de framework.
-
-## Control pareado: mismo algoritmo y gradiente
-```sh
 python benchmarks/compare_same_scan_cpu.py
 python benchmarks/compare_same_scan_cpu.py --label repeat
 ```
-Misma recurrencia y gradiente analítico por bloques de 256, sumas de parámetros FP64,
-entradas y semilla idénticas, 1 hilo y 10 pares con orden balanceado y aleatorizado.
-Se calientan ambas implementaciones. Los tensores de entrada se preparan antes de medir
-y PyTorch ejecuta en modo de inferencia (sin registrar autograd). Se mide forward y
-gradiente manual; no hay optimizador ni modelo completo. El volteo de ejes puede generar
-copias en PyTorch donde NumPy usa vistas; es una diferencia de implementación incluida
-en los tiempos y no está aislada. El FP64 es una segunda condición de control.
-Los dos archivos pareados contienen las mediciones crudas por repetición. Los archivos
-anteriores corresponden a la comparación no equivalente con PyTorch serial/autograd.
-No se mide Rust, GPU, ThinkPad ni entrenamiento de un LLM.
+
+Los scripts actuales conservan los cálculos históricos. En dev1 se separaron funciones de paridad y muestreo. Para interpretar los errores previos, consultar también los [experimentos de referencia](../docs/experiments.md).
