@@ -6,6 +6,8 @@ on:
       - python/**
       - crates/**
       - scripts/verify_wheel.py
+      - scripts/wheel_diff.py
+      - scripts/test_wheel_diff.py
       - Cargo.lock
       - pyproject.toml
   workflow_dispatch:
@@ -20,7 +22,7 @@ jobs:
       fail-fast: false
       max-parallel: 5
       matrix:
-        os: [ubuntu-24.04, macos-15, macos-15-intel, windows-2022]
+        os: [windows-2022, ubuntu-24.04, macos-15, macos-15-intel]
         python: ['3.10', '3.11', '3.12', '3.13', '3.14']
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25
@@ -45,6 +47,29 @@ jobs:
           twine check --strict archives/*.tar.gz
           mkdir source
           tar -xzf archives/*.tar.gz -C source --strip-components=1
+      - name: Windows toolchain and diagnostic tests
+        if: runner.os == 'Windows'
+        run: |
+          rustc -vV
+          python -VV
+          maturin --version
+          python -m pip install pefile==2024.8.26
+          python -m unittest discover -s scripts -p test_wheel_diff.py -v
+      - name: Observe two additional untreated MSVC builds
+        if: runner.os == 'Windows' && matrix.python == '3.10'
+        run: |
+          for pass in control1 control2; do
+            (cd source && maturin build --locked --release -i python -o wheels)
+            mv source "$pass"
+            mkdir source
+            tar -xzf archives/*.tar.gz -C source --strip-components=1
+          done
+          python -m pip hash control{1,2}/wheels/*.whl
+          python -c 'from scripts.wheel_diff import compare, Path, sys; compare(*map(Path, sys.argv[1:]))' control{1,2}/wheels/*.whl
+      - name: Enable content-based MSVC linking for both required builds
+        if: runner.os == 'Windows'
+        run: |
+          echo 'CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_RUSTFLAGS=-C link-arg=/Brepro' >> "$GITHUB_ENV"
       - name: Linux wheel from sdist
         if: runner.os == 'Linux'
         uses: PyO3/maturin-action@v1
@@ -88,4 +113,6 @@ jobs:
       - name: Compare wheel hashes
         run: |
           python -m pip hash first/wheels/*.whl source/wheels/*.whl
+          python scripts/wheel_diff.py first/wheels/*.whl source/wheels/*.whl && diagnostic=0 || diagnostic=$?
           cmp first/wheels/*.whl source/wheels/*.whl
+          exit "$diagnostic"
