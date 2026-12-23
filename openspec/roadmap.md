@@ -8,7 +8,7 @@ El [registro de hitos](../ROADMAP.md) define estado y aceptación. Esta página 
 | M0 | M1 y M4 | Reproducir en paralelo y documentar las diferencias entre sistemas. |
 | M3 | M4 | [Contrato y pruebas del gradiente](changes/add-rotate-backward/tasks.md) según G. |
 | M7 | M3 | Revisar [mediciones de C](../benchmarks/native/README.md) y [enmienda](changes/measure-cpu-rotation/design.md). |
-| M10 | M7, después de M11 para la primera versión | Añadir la actualización del optimizador en T. |
+| M10 | M7, después de M11 para la primera versión | [SGD y paridad de T](changes/add-cpu-sgd/tasks.md). |
 | M11 | M3 | [Lotes y canales](changes/add-batched-rotation/tasks.md) con paridad escalar. |
 | M5 | M10 y M11 | Comparar D con el control CPU por canales y con el paso de entrenamiento. |
 | M2 | M1 | Línea matemática independiente del camino crítico. |

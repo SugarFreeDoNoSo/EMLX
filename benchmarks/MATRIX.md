@@ -1,6 +1,6 @@
 # Matriz propuesta de validación y medición
 
-**Estado — [G validado en dev3](../docs/backward.md). [C medido con enmienda](native/README.md). T y D pendientes.** C conserva llamadas individuales pareadas y añade grupos con divisores independientes por lado según el [diseño](../openspec/changes/measure-cpu-rotation/design.md). La regla original de grupos iguales sigue abajo para revisión. El [registro de hitos](../ROADMAP.md) separa la evidencia por etapa.
+**Estado — [G validado en dev3](../docs/backward.md). [C medido con enmienda](native/README.md). [T validado en dev5](training/README.md). D pendiente.** C conserva llamadas individuales pareadas y añade grupos con divisores independientes por lado según el [diseño](../openspec/changes/measure-cpu-rotation/design.md). La regla original de grupos iguales sigue abajo para revisión. El [registro de hitos](../ROADMAP.md) separa la evidencia por etapa.
 
 ## Contrato común
 
@@ -12,7 +12,7 @@ h[t] = A h[t-1] + (x[t], 0)
 H = (h[1], ..., h[N])
 ```
 
-La traza incluye ambos componentes y excluye h[0]. Un canal usa x de forma (N,), h[0] de forma (2,) y H de forma (N,2). Para el contrato futuro por lotes, proponer x de forma (B,N,C), estado (B,C,2), traza y cotangente (B,N,C,2) y parámetros (C,) compartidos entre lotes. Documentar strides y usar memoria contigua en las comparaciones principales.
+La traza incluye ambos componentes y excluye h[0]. Un canal usa x de forma (N,), h[0] de forma (2,) y H de forma (N,2). En M11 se usa X (B,C,N), estado (B,C,2), traza y cotangente (B,C,N,2) con parámetros escalares compartidos y orden C.
 
 La referencia de rendimiento es PyTorch en el mismo dispositivo, con idéntico orden temporal y dos componentes simultáneos. Igualar coeficientes calculados en FP64 y redondeados una vez, dtype del estado, operaciones, materialización de H y orden de reducción FP64 de parámetros. Comparar reverse manual con reverse manual. Reservar autograd de PyTorch como comprobación independiente o línea separada. Declarar fusiones, FMA y opciones de compilación. Si se introduce un scan paralelo, exigir el mismo algoritmo y partición en ambos lados para compararlo.
 
