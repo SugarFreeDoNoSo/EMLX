@@ -1,7 +1,7 @@
 """Check the installed package with mypy --strict."""
 import numpy as np
 from numpy.typing import NDArray
-from emlx_local_lab import rotate
+from eml_recurrence import rotate
 
 x32: NDArray[np.float32] = np.zeros(4, dtype=np.float32)
 x64: NDArray[np.float64] = np.zeros(4, dtype=np.float64)
@@ -12,13 +12,13 @@ result = rotate(x32, tau=4, omega=0)
 bad: NDArray[np.float64] = result  # type: ignore[assignment]
 rotate(np.zeros(2, dtype=np.int32), tau=4, omega=0)  # type: ignore[type-var]
 
-from emlx_local_lab import RotationGrad, rotate_backward
+from eml_recurrence import RotationGrad, rotate_backward
 
 vjp: RotationGrad[np.float32] = rotate_backward(a, a, tau=4, omega=0)
 dx: NDArray[np.float32] = vjp.dx
 carry: NDArray[np.float32] = vjp.dinitial
 
-from emlx_local_lab import batch
+from eml_recurrence import batch
 
 streams: NDArray[np.float32] = batch.rotate(x32.reshape(1, 1, -1), tau=4, omega=0)
 adjoints: RotationGrad[np.float32] = batch.rotate_backward(streams, streams, tau=4, omega=0)

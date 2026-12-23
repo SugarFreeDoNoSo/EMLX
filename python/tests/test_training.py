@@ -1,7 +1,7 @@
 import unittest
 
 import numpy as np
-from emlx_local_lab import batch, training
+from eml_recurrence import batch, training
 
 
 class TrainingTests(unittest.TestCase):

@@ -1,6 +1,6 @@
 """Differentiate half the squared trace norm through two consecutive blocks."""
 import numpy as np
-from emlx_local_lab import rotate, rotate_backward
+from eml_recurrence import rotate, rotate_backward
 
 x = np.array([0.3, 0.6, -0.2, 0.1, 1.1], dtype=np.float64)
 tau = 4.0
