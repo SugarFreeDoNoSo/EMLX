@@ -1,6 +1,10 @@
 # Benchmarks de EMLX
 
-La [matriz nativa propuesta](MATRIX.md) define las próximas comparaciones de [la hoja de ruta](../ROADMAP.md). Los datos de esta carpeta son controles históricos de CPU sobre el scan escalar de segundo orden de [la referencia NumPy](../reference/emlx_scan.py), basado en EMLX 0.1.0, archivo de origen `8ae8c01d7c35c3a1e530cc2f018c74862f4bbd70`.
+La [campaña M7](native/README.md) mide el operador Rust de M3 frente a PyTorch en CPU según la [matriz](MATRIX.md) de [la hoja de ruta](../ROADMAP.md).
+
+## Controles históricos
+
+Los datos descritos a continuación son controles históricos de CPU sobre el scan escalar de segundo orden de [la referencia NumPy](../reference/emlx_scan.py), basado en EMLX 0.1.0, archivo de origen `8ae8c01d7c35c3a1e530cc2f018c74862f4bbd70`.
 
 | Evidencia disponible | Diseño | Alcance |
 |---|---|---|
