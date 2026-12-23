@@ -1,6 +1,6 @@
 # M10 · SGD de una rotación compartida
 
-[Ejemplo](../../examples/sgd.py) · [API](../../python/emlx_local_lab/training.py) · [Datos](results/) · [Resumen](summary.csv)
+[Ejemplo](../../examples/sgd.py) · [API](../../python/eml_recurrence/training.py) · [Datos](results/) · [Resumen](summary.csv)
 
 Se ejecutaron 24 trayectorias de 100 actualizaciones por motor. En las tres semillas de cada combinación de tamaño y precisión bajó la pérdida de validación. Mediana por precisión de 0.65022 a 0.08783. El ángulo final mediano fue 0.19991 y τ llegó a 4.09826 frente a 6 en el generador. El ajuste sigue incompleto. La prueba mide integración con señales sintéticas en CPU, sin evidencia sobre lenguaje, GPU o entrenamiento general.
 

@@ -1,5 +1,7 @@
 # M3 · gradiente explícito de rotate
 
+[Hoja de ruta](../ROADMAP.md)
+
 Desde dev3, [rotate](python.md) admite un cálculo inverso separado en CPU. Usa la traza original y los mismos parámetros y estado inicial. El llamador conserva estos datos sin modificarlos entre llamadas. La operación carece de un registro automático del grafo.
 
 ```python

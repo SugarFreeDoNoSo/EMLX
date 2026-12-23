@@ -1,5 +1,7 @@
 # Architecture decision 001 · Two real components for one memory channel
 
+[Project roadmap](../ROADMAP.md)
+
 The CPU reference uses a damped rotation with fixed coefficients. A state has two real components, x and y. For each input u, calculate both outputs from the old state.
 
 ```text

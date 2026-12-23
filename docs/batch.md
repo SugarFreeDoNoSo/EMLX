@@ -1,5 +1,7 @@
 # M11 · Lotes y canales en CPU
 
+[Hoja de ruta](../ROADMAP.md)
+
 El submódulo batch de 0.1.1.dev4 añade dos funciones independientes de la [API escalar](python.md). Cada par de índices de lote y canal recorre su propia secuencia. Un único τ positivo finito y un único ω finito en radianes por paso se comparten en toda la llamada. [Ejemplo ejecutable](../examples/batch.py).
 
 ```python

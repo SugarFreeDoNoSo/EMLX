@@ -1,10 +1,12 @@
 # Support EMLX
 
-The next milestone is a reproducible Rust implementation of a phase rotation. Help by checking the CPU results on another machine, reviewing numerical assumptions or contributing access to a test GPU. To offer hardware time, share the device model and availability in an issue. Keep account details and access tokens private.
+[Project roadmap](ROADMAP.md)
+
+Help by checking the CPU results on another machine, reviewing numerical assumptions or contributing access to a test GPU. To offer hardware time, share the device model and availability in an issue. Keep account details and access tokens private.
 
 ## Sponsorship
 
-The sponsorship channel is pending activation. The recipient will be identified here before any payment link is enabled. Funds would support development time and GPU experiments. All research results will be public, including regressions. Sponsors receive no votes, merge priority or guaranteed support.
+The sponsorship channel is pending activation. The recipient will be identified here before any payment link is enabled. Personal GitHub Sponsors would support reproducibility, testing and maintenance. All research results will be public, including regressions. Sponsors receive no votes, merge priority or guaranteed support.
 
 ## Public reporting
 

@@ -1,5 +1,7 @@
 # Contributing
 
+[Project roadmap](ROADMAP.md)
+
 Contributions in English or Spanish are welcome. To start, run either [reference experiment](README.md) and report how the result changes on your machine. A GPU is optional.
 
 1. For a new backend or a public API change, open an issue describing the use case and proposed test. For a small fix, open a pull request directly.

@@ -1,6 +1,6 @@
 # EMLX · hoja de ruta
 
-**M11 y M10 validados localmente. M7 en revisión.** Siguiente paso de [preparación de la distribución](docs/release.md). Para decidir qué implementar después, consulta el [orden de dependencias](openspec/roadmap.md). Los identificadores se conservan aunque el orden de trabajo cambie.
+Este archivo es la fuente única del estado técnico y de publicación. Describe la rama que contiene la revisión, no una versión ya integrada. Al verificar la pila, [main](https://github.com/SugarFreeDoNoSo/EMLX/tree/06c903865440d8a3d7349ce0ea22f1cb16427679) seguía en dev2. Ver [dependencias](openspec/roadmap.md), [protocolos](benchmarks/MATRIX.md) y [condiciones de publicación](docs/release.md).
 
 ## Estado y criterios de cierre
 
@@ -19,7 +19,7 @@ Este registro reúne 12 hitos. Hay cinco completos, dos parciales y cinco pendie
 | M2 | Expresiones complejas | Pendiente | Fijar dominio y rama del logaritmo. Comparar 100 expresiones válidas con evaluación directa FP64, error absoluto ≤ 1e-10 en un dominio acotado, y 10 casos de frontera con conducta especificada. |
 | M6 | Lenguaje | Pendiente | Comparar dos predictores de siguiente token con el mismo corpus autorizado, partición, tokenizador, número de tokens y parámetros a ±1 %. Publicar pérdida de validación, tokens/s y coste en tres semillas. |
 | M8 | ABI de C | Pendiente | Versionar tamaños, propiedad y errores. Reproducir en un segundo lenguaje 10 vectores por dtype según G y probar al menos tres errores de argumentos. |
-| M9 | Distribución | Pendiente | Comparar 1 y 2 trabajadores a lote global fijo durante 100 actualizaciones. Informar diferencias de pérdida, comunicación por paso, memoria, eficiencia y coste en tres semillas. |
+| M9 | Cómputo distribuido | Pendiente | Comparar 1 y 2 trabajadores a lote global fijo durante 100 actualizaciones. Informar diferencias de pérdida, comunicación por paso, memoria, eficiencia y coste en tres semillas. |
 
 La parte por lotes antes incluida en M1 y M4 pasa a M11. M7 cubre el operador y M10 y M6 añaden las comparaciones de entrenamiento y modelo. Los umbrales pendientes son propuestas para revisión antes de medir.
 
@@ -28,3 +28,35 @@ La parte por lotes antes incluida en M1 y M4 pasa a M11. M7 cubre el operador y 
 En [06c90386](https://github.com/SugarFreeDoNoSo/EMLX/commit/06c903865440d8a3d7349ce0ea22f1cb16427679) pasaron cuatro trabajos. [CPU checks](https://github.com/SugarFreeDoNoSo/EMLX/actions/runs/51158727109) verificó Rust y las referencias en Ubuntu y macOS. [Local CPU wheel](https://github.com/SugarFreeDoNoSo/EMLX/actions/runs/51158726623) verificó empaquetado e instalación en Ubuntu. El [gradiente de referencia](tests/test_scan.py) corresponde al scan de Python. La extensión dev2 solo ofrece forward en CPU.
 
 Para cambiar un estado, enlazar el commit, las instrucciones reproducibles y el informe de errores. Mantener la [matriz](benchmarks/MATRIX.md) como fuente única de los protocolos G, C, T y D.
+
+## Distribución experimental
+
+El objetivo es instalar la API de CPU y reproducir M10. GPU, lenguaje y cómputo distribuido continúan como líneas independientes. Las [instrucciones de salida](docs/release.md) detallan cómo verificar cada condición.
+
+| Área | Evidencia y acción pendiente |
+|---|---|
+| Identidad | EMLX sigue siendo el repositorio. El propietario eligió eml-recurrence e import eml_recurrence. El [candidato dev6](https://github.com/SugarFreeDoNoSo/EMLX/commit/3af5505715fc2ef2d7cb025b952a0179364d11fe) se probó localmente. El nombre no está reservado. |
+| Entrenamiento | [M10](benchmarks/training/README.md) verificó 24 trayectorias sintéticas en CPU y se repitió tras el cambio de nombre. Conservar controles G y T en el SHA candidato. |
+| Reproducibilidad | Repetición binaria local con ruta fija. Pendiente entre entornos y rutas, con inspección de inventario y hashes. M0 y M7 mantienen sus salvedades. |
+| Paquetes | Cinco wheels Linux manylinux_2_34 y sdist probados localmente. Verificar los [20 destinos y 40 instalaciones](openspec/changes/add-cpu-sgd/matrix.json), incluidos manylinux_2_28, macOS y Windows. |
+| CI | Revisar [matriz nativa](https://github.com/SugarFreeDoNoSo/EMLX/actions/runs/51381893126) y controles de cada revisión. Bloquear si hay fallos, cancelaciones o falta evidencia. |
+| TestPyPI y PyPI | Sin publicación. Confirmar versión, cuentas del propietario, 2FA y Trusted Publishing con entornos protegidos distintos. Verificar staging antes de pedir aprobación independiente de producción. |
+| Documentación | Revisar [entrada en inglés](README.md), [español](README.es.md), [descripción del paquete](PACKAGE.md), ejemplos y notas de cambios antes de subir. |
+| Seguridad | Aplicar [reporte privado](SECURITY.md), auditar dependencias, datos sensibles, procedencia y permisos mínimos. No guardar credenciales. |
+| Comunidad | [Contribución](CONTRIBUTING.md), [conducta](CODE_OF_CONDUCT.md) y [gobernanza](GOVERNANCE.md). El mantenedor coordina revisiones y versiones. Verificar [Apache-2.0](LICENSE) y avisos aplicables en ambos formatos. |
+| Patrocinio personal | [GitHub Sponsors](SUPPORT.md) inactivo. Solo el propietario completa el alta y verifica su página pública antes de habilitar un enlace. Independiente de la distribución. |
+
+## Orden de integración
+
+La secuencia conserva las dependencias de la pila. Cada enlace de CI corresponde al head revisado. Las colas pueden cambiar. Antes de integrar cada PR confirmar autorización del mantenedor, revisión, base y SHA vigentes. Tras integrar el anterior, apuntar el siguiente a main preservando su historia, comprobar el diff y exigir CI de esa nueva combinación. No heredar un resultado verde de otra revisión.
+
+| PR | SHA verificado | Evidencia inicial de CI |
+|---|---|---|
+| [#1 · protocolos](https://github.com/SugarFreeDoNoSo/EMLX/pull/1) | 11a322652f49570d987c92b5267ae5fe1665207f | [macOS cancelado](https://github.com/SugarFreeDoNoSo/EMLX/actions/runs/51160890743), tres aprobados |
+| [#2 · M3](https://github.com/SugarFreeDoNoSo/EMLX/pull/2) | 109d66cf735e4b0d2a6dfbf24ff9cfc0605e2512 | [macOS cancelado](https://github.com/SugarFreeDoNoSo/EMLX/actions/runs/51206888338), tres aprobados |
+| [#3 · M7](https://github.com/SugarFreeDoNoSo/EMLX/pull/3) | 4e26f5013a3072f0e62f34f50a2fdd5deb0a71aa | [CPU](https://github.com/SugarFreeDoNoSo/EMLX/actions/runs/51372660206) y [wheel](https://github.com/SugarFreeDoNoSo/EMLX/actions/runs/51372660275) aprobados |
+| [#4 · M11](https://github.com/SugarFreeDoNoSo/EMLX/pull/4) | 21fb4d01d94cefcd8c7e13ba1499dbffedd8e0d3 | [macOS en cola](https://github.com/SugarFreeDoNoSo/EMLX/actions/runs/51379382789), tres aprobados |
+| [#5 · M10](https://github.com/SugarFreeDoNoSo/EMLX/pull/5) | fe52ae43a4eb7ab35ecd76dc063f8d705db344d1 | [macOS en cola](https://github.com/SugarFreeDoNoSo/EMLX/actions/runs/51381037642), tres aprobados |
+| [#6 · identidad y paquetes](https://github.com/SugarFreeDoNoSo/EMLX/pull/6) | 3af5505715fc2ef2d7cb025b952a0179364d11fe | Ver [CPU](https://github.com/SugarFreeDoNoSo/EMLX/actions/runs/51381892976), [wheel](https://github.com/SugarFreeDoNoSo/EMLX/actions/runs/51381893002) y matriz nativa antes de integrar. |
+
+Integrar al final esta revisión documental y cualquier corrección posterior con sus propios controles. Ejecutar `python scripts/check_roadmap.py` y `openspec validate --changes --strict` desde la raíz. Actualizar este registro y comprobar el SHA visible en main después de cada integración.

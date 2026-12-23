@@ -1,6 +1,6 @@
-# Matriz propuesta de validación y medición
+# Protocolos de validación y medición
 
-**Estado — [G validado en dev3](../docs/backward.md). [C medido con enmienda](native/README.md). [T validado en dev5](training/README.md). D pendiente.** C conserva llamadas individuales pareadas y añade grupos con divisores independientes por lado según el [diseño](../openspec/changes/measure-cpu-rotation/design.md). La regla original de grupos iguales sigue abajo para revisión. El [registro de hitos](../ROADMAP.md) separa la evidencia por etapa.
+Consultar [ROADMAP.md](../ROADMAP.md) para el estado y las evidencias. La [enmienda de C](../openspec/changes/measure-cpu-rotation/design.md) distingue llamadas individuales y grupos por lado. La regla original aparece más abajo.
 
 ## Contrato común
 
