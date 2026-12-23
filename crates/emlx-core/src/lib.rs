@@ -114,3 +114,5 @@ where
         })
     }
 }
+mod batch;
+pub use batch::BatchGrad;

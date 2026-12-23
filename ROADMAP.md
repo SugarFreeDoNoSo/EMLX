@@ -1,10 +1,10 @@
 # EMLX · hoja de ruta
 
-**M3 validado localmente. M7 medido con salvedades y en revisión.** La API actual procesa un canal en CPU. Para decidir qué implementar después, consulta el [orden de dependencias](openspec/roadmap.md). Los identificadores se conservan aunque el orden de trabajo cambie.
+**M11 validado localmente. M7 en revisión.** Siguiente paso técnico M10 y [preparación de la distribución](docs/release.md). Para decidir qué implementar después, consulta el [orden de dependencias](openspec/roadmap.md). Los identificadores se conservan aunque el orden de trabajo cambie.
 
 ## Estado y criterios de cierre
 
-Este registro reúne 12 hitos. Hay tres completos, dos parciales y siete pendientes. Cada fila describe qué evidencia permite cerrarla. Un resultado desfavorable también sirve si la comparación es válida y reproducible.
+Este registro reúne 12 hitos. Hay cuatro completos, dos parciales y seis pendientes. Cada fila describe qué evidencia permite cerrarla. Un resultado desfavorable también sirve si la comparación es válida y reproducible.
 
 | ID | Hito | Estado | Evidencia o criterio para cerrar |
 |---|---|---|---|
@@ -14,7 +14,7 @@ Este registro reúne 12 hitos. Hay tres completos, dos parciales y siete pendien
 | M3 | Backward Rust | Completo en esta rama | [Evidencia dev3](docs/backward.md). Pasaron los controles G de la [matriz](benchmarks/MATRIX.md), incluidas diferencias centrales y continuidad del gradiente para entrada, estado y parámetros. |
 | M7 | Rendimiento y memoria CPU | Parcial | [Campaña C](benchmarks/native/README.md) con 36 casos, memoria y control compilado. Revisar la enmienda de agrupación y la variación de llamadas individuales. Los [controles históricos](benchmarks/README.md) cubren NumPy. |
 | M10 | Integración de entrenamiento | Pendiente | Completar T con pérdida, gradientes y actualización comparables en tres semillas. |
-| M11 | Tensores y canales independientes | Pendiente | Especificar forma, strides, vistas y copias en Rust y Python. Verificar 1, 32 y 128 canales, lotes 1 y 4, ambas precisiones y un rechazo de layout inválido por precisión. Contrastar cada canal con M4 y M3 según G. |
+| M11 | Tensores y canales independientes | Completo en esta rama | [Validación M11](docs/batch.md). Criterios originales — especificar forma, strides, vistas y copias en Rust y Python. Verificar 1, 32 y 128 canales, lotes 1 y 4, ambas precisiones y un rechazo de layout inválido por precisión. Contrastar cada canal con M4 y M3 según G. |
 | M5 | Primer backend GPU | Pendiente | Completar D en un dispositivo identificado, con transferencias, memoria y sincronización explícitas. |
 | M2 | Expresiones complejas | Pendiente | Fijar dominio y rama del logaritmo. Comparar 100 expresiones válidas con evaluación directa FP64, error absoluto ≤ 1e-10 en un dominio acotado, y 10 casos de frontera con conducta especificada. |
 | M6 | Lenguaje | Pendiente | Comparar dos predictores de siguiente token con el mismo corpus autorizado, partición, tokenizador, número de tokens y parámetros a ±1 %. Publicar pérdida de validación, tokens/s y coste en tres semillas. |

@@ -17,3 +17,8 @@ from emlx_local_lab import RotationGrad, rotate_backward
 vjp: RotationGrad[np.float32] = rotate_backward(a, a, tau=4, omega=0)
 dx: NDArray[np.float32] = vjp.dx
 carry: NDArray[np.float32] = vjp.dinitial
+
+from emlx_local_lab import batch
+
+streams: NDArray[np.float32] = batch.rotate(x32.reshape(1, 1, -1), tau=4, omega=0)
+adjoints: RotationGrad[np.float32] = batch.rotate_backward(streams, streams, tau=4, omega=0)
