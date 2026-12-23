@@ -7,7 +7,7 @@ El [registro de hitos](../ROADMAP.md) define estado y aceptación. Esta página 
 | M1 → M4 | [Integración CPU](changes/add-cpu-wheel/tasks.md) → [contrato NumPy](changes/stabilize-numpy-api/tasks.md) | La interfaz conserva la precisión del núcleo. |
 | M0 | M1 y M4 | Reproducir en paralelo y documentar las diferencias entre sistemas. |
 | M3 | M4 | [Contrato y pruebas del gradiente](changes/add-rotate-backward/tasks.md) según G. |
-| M7 | M3 | Medir C una vez verificados ambos sentidos. |
+| M7 | M3 | Revisar [mediciones de C](../benchmarks/native/README.md) y [enmienda](changes/measure-cpu-rotation/design.md). |
 | M10 | M7 | Añadir la actualización del optimizador en T. |
 | M11 | M3 | Extender la semántica de un canal antes de medir el caso multicanal. |
 | M5 | M10 y M11 | Comparar D con el control CPU por canales y con el paso de entrenamiento. |
