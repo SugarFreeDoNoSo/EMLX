@@ -24,7 +24,7 @@ jobs:
       - run: cargo clippy --workspace --all-targets --locked -- -D warnings
       - run: cargo test --workspace --locked
       - run: python scripts/complexity.py
-      - run: python -m mypy --strict python/emlx_local_lab
+      - run: python -m mypy --strict python/eml_recurrence
       - run: maturin build --release --locked -o dist
       - run: bash scripts/check-wheel.sh dist/*.whl
       - run: bash scripts/check-wheel.sh dist/*.whl numpy==1.26.4

@@ -1,6 +1,6 @@
 """Fit two shared parameters to synthetic CPU traces."""
 import numpy as np
-from emlx_local_lab import batch, training
+from eml_recurrence import batch, training
 
 rng = np.random.default_rng(2026)
 x = rng.normal(size=(4, 32, 257))

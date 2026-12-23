@@ -1,0 +1,91 @@
+name: Native wheel checks
+on:
+  pull_request:
+    paths:
+      - .github/workflows/native-matrix.yml
+      - python/**
+      - crates/**
+      - scripts/verify_wheel.py
+      - Cargo.lock
+      - pyproject.toml
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  SOURCE_DATE_EPOCH: '1798040704'
+  MACOSX_DEPLOYMENT_TARGET: '11.0'
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        os: [ubuntu-24.04, macos-15, macos-15-intel, windows-2022]
+        python: ['3.10', '3.11', '3.12', '3.13', '3.14']
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Build and compare source archives
+        run: |
+          rustup toolchain install 1.89.0 --profile minimal
+          rustup default 1.89.0
+          python -m pip install maturin==1.17.0 twine
+          maturin sdist -o archives
+          maturin sdist -o repeat
+          cmp archives/*.tar.gz repeat/*.tar.gz
+          twine check --strict archives/*.tar.gz
+          mkdir source
+          tar -xzf archives/*.tar.gz -C source --strip-components=1
+      - name: Linux wheel from sdist
+        if: runner.os == 'Linux'
+        uses: PyO3/maturin-action@v1
+        with:
+          maturin-version: 'v1.17.0'
+          rust-toolchain: '1.89.0'
+          manylinux: '2_28'
+          working-directory: source
+          args: --locked --release -i ${{ matrix.python }} -o wheels
+          docker-options: -e SOURCE_DATE_EPOCH=1798040704
+      - name: Native wheel from sdist
+        if: runner.os != 'Linux'
+        run: cd source && maturin build --locked --release -i python -o wheels
+      - name: Verify wheel outside checkout
+        run: |
+          twine check --strict source/wheels/*.whl
+          python scripts/verify_wheel.py source/wheels
+          case "$RUNNER_OS" in
+            Linux) pip install auditwheel && auditwheel show source/wheels/*.whl ;;
+            macOS) pip install delocate && delocate-listdeps source/wheels/*.whl ;;
+            Windows) pip install delvewheel && delvewheel show source/wheels/*.whl ;;
+          esac
+      - name: Restore clean source at the same path
+        run: |
+          mv source first
+          mkdir source
+          tar -xzf archives/*.tar.gz -C source --strip-components=1
+      - name: Repeat Linux wheel
+        if: runner.os == 'Linux'
+        uses: PyO3/maturin-action@v1
+        with:
+          maturin-version: 'v1.17.0'
+          rust-toolchain: '1.89.0'
+          manylinux: '2_28'
+          working-directory: source
+          args: --locked --release -i ${{ matrix.python }} -o wheels
+          docker-options: -e SOURCE_DATE_EPOCH=1798040704
+      - name: Repeat native wheel
+        if: runner.os != 'Linux'
+        run: cd source && maturin build --locked --release -i python -o wheels
+      - name: Compare wheel hashes
+        run: |
+          python -m pip hash first/wheels/*.whl source/wheels/*.whl
+          cmp first/wheels/*.whl source/wheels/*.whl

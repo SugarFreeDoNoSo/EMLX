@@ -3,7 +3,7 @@ import itertools
 import unittest
 
 import numpy as np
-from emlx_local_lab import batch, rotate, rotate_backward
+from eml_recurrence import batch, rotate, rotate_backward
 
 PARAMS = dict(tau=5.3, omega=.43)
 TYPES = (np.float32, np.float64)
