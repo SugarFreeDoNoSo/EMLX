@@ -1,4 +1,4 @@
-# EMLX · integración local 0.1.1.dev2
+# EMLX · integración local 0.1.1.dev3
 
 EMLX es un nombre de trabajo independiente de BMLX, EMLLM y Apple MLX. El nombre provisional emlx-local-lab no implica disponibilidad en registros. Código Apache-2.0. Sin publicación.
 
@@ -16,7 +16,7 @@ EMLX es un nombre de trabajo independiente de BMLX, EMLLM y Apple MLX. El nombre
 Con CPython 3.12 sobre Linux x86-64 con glibc 2.34 o posterior, desde la carpeta del wheel descargado y en un entorno virtual nuevo:
 
 ```sh
-python -m pip install ./emlx_local_lab-0.1.1.dev2-cp312-cp312-manylinux_2_34_x86_64.whl
+python -m pip install ./emlx_local_lab-0.1.1.dev3-cp312-cp312-manylinux_2_34_x86_64.whl
 ```
 
 ```python
@@ -36,7 +36,7 @@ rotate(x, *, tau, omega, initial=(0., 0.)) devuelve un nuevo ndarray (N, 2) del 
 
 ## Contrato de dev2 y migración desde dev1
 
-La operación pública sigue siendo rotate. tau, omega e initial se pasan por nombre. Usa escalares enteros o flotantes Python o NumPy para tau y omega. Se rechazan booleanos, complejos, cadenas, arrays escalares y máscaras con TypeError, incluso donde antes podía ocurrir una conversión implícita. Para un array de dimensión cero que represente un parámetro real, extrae el valor con .item().
+rotate conserva su firma. Consulta [rotate_backward](backward.md) para calcular gradientes. tau, omega e initial se pasan por nombre. Usa escalares enteros o flotantes Python o NumPy para tau y omega. Se rechazan booleanos, complejos, cadenas, arrays escalares y máscaras con TypeError, incluso donde antes podía ocurrir una conversión implícita. Para un array de dimensión cero que represente un parámetro real, extrae el valor con .item().
 
 initial acepta una tupla o lista de dos escalares reales o un vector NumPy de forma (2,) con dtype entero o flotante sin máscara. Se leen solo esos dos valores y se convierten a la precisión de x. Una forma de array incorrecta produce ValueError. Los tipos de componentes inválidos producen TypeError. El estado predeterminado es (0, 0).
 
@@ -63,4 +63,4 @@ bash scripts/check-wheel.sh dist/*.whl numpy==2.5.5
 bash scripts/check-wheel.sh dist/*.whl numpy==1.26.4
 ```
 
-El último paso crea otro venv temporal fuera del árbol y usa Python aislado. El script de complejidad cuenta funciones de Rust y Python con Lizard y falla a partir de 10. Consulta las versiones probadas en el [informe](EMLX-0.1.1.dev2-informe.md).
+El último paso crea otro venv temporal fuera del árbol y usa Python aislado. El script de complejidad cuenta funciones de Rust y Python con Lizard y falla a partir de 10. Consulta las versiones probadas en el [informe de M3](backward.md).

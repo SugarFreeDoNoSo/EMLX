@@ -1,6 +1,6 @@
 # Matriz propuesta de validación y medición
 
-**Estado — pendiente de implementación.** Este documento define cómo aceptar evidencia futura. Los únicos tiempos existentes están en los [controles históricos](README.md). El [registro de hitos](../ROADMAP.md) separa la evidencia por etapa.
+**Estado — [G validado en dev3](../docs/backward.md). C, T y D pendientes.** Los únicos tiempos existentes están en los [controles históricos](README.md). El [registro de hitos](../ROADMAP.md) separa la evidencia por etapa.
 
 ## Contrato común
 

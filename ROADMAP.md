@@ -1,17 +1,17 @@
 # EMLX · hoja de ruta
 
-**Siguiente paso — M3, derivación inversa en Rust.** La API actual procesa un canal en CPU. Para decidir qué implementar después, consulta el [orden de dependencias](openspec/roadmap.md). Los identificadores se conservan aunque el orden de trabajo cambie.
+**M3 validado localmente. Siguiente paso tras revisión — M7.** La API actual procesa un canal en CPU. Para decidir qué implementar después, consulta el [orden de dependencias](openspec/roadmap.md). Los identificadores se conservan aunque el orden de trabajo cambie.
 
 ## Estado y criterios de cierre
 
-Este registro reúne 12 hitos. Hay dos completos, uno parcial y nueve pendientes. Cada fila describe qué evidencia permite cerrarla. Un resultado desfavorable también sirve si la comparación es válida y reproducible.
+Este registro reúne 12 hitos. Hay tres completos, uno parcial y ocho pendientes. Cada fila describe qué evidencia permite cerrarla. Un resultado desfavorable también sirve si la comparación es válida y reproducible.
 
 | ID | Hito | Estado | Evidencia o criterio para cerrar |
 |---|---|---|---|
 | M1 | Núcleo y organización | Completo | [Rust independiente](crates/emlx-core/src/lib.rs), [bindings](crates/emlx-python/src/lib.rs) y [6 períodos de 128 a 32 000 pasos](crates/emlx-core/tests/rotation.rs) en debug y release. |
 | M4 | API Python de un canal | Completo | [Contrato](docs/python.md) y [dev2](docs/EMLX-0.1.1.dev2-informe.md). 15 pruebas en cada uno de dos entornos NumPy, continuidad exacta FP32 y FP64, máximo CCN 8 entre 70 funciones. |
 | M0 | Reproducción independiente | Parcial | Hay [resultados CPU](docs/experiments.md) y CI multiplataforma. Falta publicar el segundo informe con entorno, errores a 255/256/257 pasos y los dos experimentos. Separar redondeo de coeficientes y estado en las 4 combinaciones FP32/FP64. |
-| M3 | Backward Rust | Pendiente | Pasar los controles G de la [matriz](benchmarks/MATRIX.md), incluidas diferencias centrales y continuidad del gradiente para entrada, estado y parámetros. |
+| M3 | Backward Rust | Completo en esta rama | [Evidencia dev3](docs/backward.md). Pasaron los controles G de la [matriz](benchmarks/MATRIX.md), incluidas diferencias centrales y continuidad del gradiente para entrada, estado y parámetros. |
 | M7 | Rendimiento y memoria CPU | Pendiente | Completar C en la matriz con Rust y PyTorch equivalentes. Adjuntar muestras crudas, paridad y memoria. Los [controles históricos](benchmarks/README.md) cubren NumPy. |
 | M10 | Integración de entrenamiento | Pendiente | Completar T con pérdida, gradientes y actualización comparables en tres semillas. |
 | M11 | Tensores y canales independientes | Pendiente | Especificar forma, strides, vistas y copias en Rust y Python. Verificar 1, 32 y 128 canales, lotes 1 y 4, ambas precisiones y un rechazo de layout inválido por precisión. Contrastar cada canal con M4 y M3 según G. |

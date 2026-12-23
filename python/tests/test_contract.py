@@ -9,7 +9,7 @@ from emlx_local_lab import rotate
 
 class ContractTests(unittest.TestCase):
     def test_public_surface(self):
-        self.assertEqual(api.__all__, ["rotate"])
+        self.assertEqual(api.__all__, ["rotate", "rotate_backward", "RotationGrad"])
         self.assertEqual(list(inspect.signature(rotate).parameters), ["x", "tau", "omega", "initial"])
         with self.assertRaises(TypeError):
             rotate(np.zeros(1), 1, 0)

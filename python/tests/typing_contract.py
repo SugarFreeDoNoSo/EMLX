@@ -11,3 +11,9 @@ b: NDArray[np.float64] = rotate(x64, tau=4, omega=0, initial=a[-1])
 result = rotate(x32, tau=4, omega=0)
 bad: NDArray[np.float64] = result  # type: ignore[assignment]
 rotate(np.zeros(2, dtype=np.int32), tau=4, omega=0)  # type: ignore[type-var]
+
+from emlx_local_lab import RotationGrad, rotate_backward
+
+vjp: RotationGrad[np.float32] = rotate_backward(a, a, tau=4, omega=0)
+dx: NDArray[np.float32] = vjp.dx
+carry: NDArray[np.float32] = vjp.dinitial
