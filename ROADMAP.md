@@ -46,6 +46,50 @@ El objetivo es instalar la API de CPU y reproducir M10. GPU, lenguaje y cómputo
 | Comunidad | [Contribución](CONTRIBUTING.md), [conducta](CODE_OF_CONDUCT.md) y [gobernanza](GOVERNANCE.md). El mantenedor coordina revisiones y versiones. Verificar [Apache-2.0](LICENSE) y avisos aplicables en ambos formatos. |
 | Patrocinio personal | [GitHub Sponsors](SUPPORT.md) inactivo. Solo el propietario completa el alta y verifica su página pública antes de habilitar un enlace. Independiente de la distribución. |
 
+## Superficie pública de Python
+
+Esta línea de investigación amplía el plan de los doce hitos. No condiciona la primera distribución experimental. [Catálogo y alcance](docs/api/README.md) · [Métricas por biblioteca y categoría](docs/api/metrics.csv) · [Generador](scripts/api_catalog/build.py) · [OpenSpec](openspec/changes/map-public-python-apis/specs/api-catalog/spec.md).
+
+Las 10 117 familias documentadas y las 6 606 adicionales detectadas por introspección forman una lista de trabajo, sin compromiso de compatibilidad total. Las fases P1–P6 son prioridades de diseño, independientes del estado de M0–M11. Cada fase requiere propuesta propia, revisión de licencias, contratos por nombre y pruebas antes de cambiar el catálogo. Implementar sobre el núcleo independiente y mantener los adaptadores de terceros claramente identificados.
+
+<a id="p1"></a>
+
+### P1 · Tensores y arrays
+
+Partir de M4 y M11. Introducir almacenamiento, vistas y propiedad de memoria, tipos, promoción, strides, indexación, difusión, ejes y reducción. Después cubrir máscaras, generadores y semántica de mutación. Empezar por array, tensor, reshape, add y sum con casos de longitud cero, NaN, no contiguos y parámetros out. Comparar por separado NumPy y PyTorch donde difieran. Exigir resultados, tipo, forma, errores y aliasing reproducibles.
+
+<a id="p2"></a>
+
+### P2 · Álgebra y transformadas
+
+Tras P1, comenzar con dot, matmul, solve, QR y SVD. Añadir matrices dispersas, FFT, polinomios y funciones especiales de NumPy y PyTorch. Relacionar el soporte complejo con M2. Validar residuos, mal condicionamiento, ramas, normalización y precisión por dtype. Registrar dependencia de BLAS, LAPACK y otros motores, incluidas licencias y límites de hilos.
+
+<a id="p3"></a>
+
+### P3 · Autograd y optimización
+
+Usar P1 y las operaciones diferenciables de P2. Generalizar M3 y M10 hacia grafos, VJP, JVP, acumulación y ciclos de vida del gradiente. Priorizar backward, grad, módulos lineales, pérdidas y SGD con grupos, estado y momentum antes de Adam y familias de redes. Exigir diferencias finitas, referencias independientes y trayectorias según G y T, incluidos cortes de grafo y casos no diferenciables. Una actualización especializada solo acredita afinidad parcial.
+
+<a id="p4"></a>
+
+### P4 · SciPy y estadística
+
+Sobre P1–P3, abordar primero scipy.special, linalg, sparse, stats y distribuciones. Seguir con optimize, integrate, differentiate, interpolate, señal, FFT, spatial, cluster, ndimage, constantes, ODR, datasets e I/O científico. Incluir también estadística NumPy y distribuciones PyTorch. Exigir dominios, colas, convergencia, estados de salida, errores, formatos y fixtures con procedencia. Delimitar qué contratos dependen de solvers, compiladores o datos externos.
+
+<a id="p5"></a>
+
+### P5 · Intercambio y herramientas
+
+Tras los contratos básicos, abordar carga y guardado, serialización, datos, cadenas, utilidades, testing, tipado e interfaces de extensiones. Revisar con M8 los límites binarios. Validar lectura y escritura cruzadas, errores y datos no confiables. Para herramientas históricas o específicas de otro proyecto, documentar si procede un adaptador, una implementación o una exclusión razonada. No dar crédito por invocar la propia biblioteca de referencia.
+
+<a id="p6"></a>
+
+### P6 · Dispositivos, compilación y distribución
+
+Depende de las operaciones previas, M5 y M9 según el backend. Planificar por separado dispositivos, precisión mixta, perfiles, compiladores, cuantización, exportación y ejecución distribuida. Requiere hardware, versiones de drivers y entornos multinodo identificados. Verificar sincronización, comunicación, tolerancias, fallos y memoria antes de medir. No extrapolar CPU a GPU ni asumir recursos contratados.
+
+**Cierre por contrato.** Registrar por separado API (firma, retornos, excepciones y mutación), precisión (referencia, tolerancias y casos extremos), backend (dispositivo, dtype y entorno realmente probados) y rendimiento (solo con comparación reproducible conforme a la [matriz](benchmarks/MATRIX.md)). Vincular SHA y prueba por nombre y verificar también los alias antes de acreditar la familia. No convertir un resultado de precisión en una afirmación de velocidad.
+
 ## Orden de integración
 
 La secuencia conserva las dependencias de la pila. Cada enlace de CI corresponde al head revisado. Las colas pueden cambiar. Antes de integrar cada PR confirmar autorización del mantenedor, revisión, base y SHA vigentes. Tras integrar el anterior, apuntar el siguiente a main preservando su historia, comprobar el diff y exigir CI de esa nueva combinación. No heredar un resultado verde de otra revisión.

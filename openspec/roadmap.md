@@ -20,3 +20,5 @@ El [registro de hitos](../ROADMAP.md) define estado y aceptación. Esta página 
 En cada cambio futuro, definir propuesta, diseño, especificación, tareas y criterios antes de implementar. El [cambio de organización](changes/organize-research-roadmap/tasks.md) cierra solo documentación. Validar desde la raíz con `openspec validate --changes --strict`. Conservar los errores y casos omitidos junto a los resultados.
 
 La [primera distribución](../ROADMAP.md#distribución-experimental) depende de M4, M3, M11 y M10. Conservar las salvedades de M7 sin atribuir ventajas generales. Ver [identidad y empaquetado](changes/name-eml-recurrence/tasks.md), [protocolos](../benchmarks/MATRIX.md) y [condiciones de salida](../docs/release.md).
+
+[Superficie de Python P1–P6](../ROADMAP.md#superficie-pública-de-python) · [Inventario y criterios](changes/map-public-python-apis/specs/api-catalog/spec.md). Esta línea no bloquea la distribución experimental.

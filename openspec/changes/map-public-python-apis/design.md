@@ -1,0 +1,4 @@
+## Decisions
+Pin Sphinx inventory hashes and stable library versions. Account for every Python-domain name including non-callables, private spellings and failed lookups. Disclose other domains and supplemental runtime discovery separately. Prefer exact references and callable identity over matching short names. Keep unresolved candidates visible. Give each group a single counting representative per library and preserve all names for lookup.
+
+The public callable denominator includes documented Python functions, classes, methods, exceptions and callable data, plus explicitly described supplemental candidates. Publish both counts. A verified match needs signature, semantics, errors and numerical tests before credit. No automatic credit from wrappers, backend availability, training demos or benchmarks. No dependency on this work for the experimental release.
