@@ -1,6 +1,6 @@
-# EMLX · integración local 0.1.1.dev3
+# EMLX · integración local 0.1.1.dev4
 
-EMLX es un nombre de trabajo independiente de BMLX, EMLLM y Apple MLX. El nombre provisional emlx-local-lab no implica disponibilidad en registros. Código Apache-2.0. Sin publicación.
+EMLX es un nombre de trabajo independiente de BMLX, EMLLM y Apple MLX. El nombre provisional emlx-local-lab no implica disponibilidad en registros. Código Apache-2.0. Sin publicación. [API por lotes](batch.md).
 
 ## Capas y dependencias
 
@@ -16,7 +16,7 @@ EMLX es un nombre de trabajo independiente de BMLX, EMLLM y Apple MLX. El nombre
 Con CPython 3.12 sobre Linux x86-64 con glibc 2.34 o posterior, desde la carpeta del wheel descargado y en un entorno virtual nuevo:
 
 ```sh
-python -m pip install ./emlx_local_lab-0.1.1.dev3-cp312-cp312-manylinux_2_34_x86_64.whl
+python -m pip install ./emlx_local_lab-0.1.1.dev4-cp312-cp312-manylinux_2_34_x86_64.whl
 ```
 
 ```python

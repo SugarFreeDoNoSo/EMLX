@@ -10,6 +10,12 @@ dependencies = ["numpy>=1.26"]
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 description = "Provisional CPU rotation bindings for EMLX research"
+readme = "README.md"
+classifiers = ["Development Status :: 3 - Alpha", "Programming Language :: Rust", "Programming Language :: Python :: 3 :: Only"]
+
+[project.urls]
+Repository = "https://github.com/SugarFreeDoNoSo/EMLX"
+Issues = "https://github.com/SugarFreeDoNoSo/EMLX/issues"
 
 [tool.maturin]
 manifest-path = "crates/emlx-python/Cargo.toml"
