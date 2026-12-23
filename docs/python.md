@@ -1,5 +1,7 @@
 # EMLX · integración local 0.1.1.dev6
 
+[Hoja de ruta](../ROADMAP.md)
+
 EMLX es un nombre de trabajo independiente de BMLX, EMLLM y Apple MLX. El propietario eligió eml-recurrence. Desde dev6 usa import eml_recurrence en un entorno nuevo. No se ofrece alias de emlx_local_lab. Código Apache-2.0. Sin publicación. [API por lotes](batch.md).
 
 ## Capas y dependencias

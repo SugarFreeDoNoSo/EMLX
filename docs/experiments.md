@@ -1,5 +1,7 @@
 # CPU reference results
 
+[Hoja de ruta](../ROADMAP.md)
+
 The tables below use the Python scripts under [reference](../reference). The reference system ran Linux x86-64, Python 3.12.16, NumPy 2.3.5 and SciPy 1.17.0 with one OpenBLAS thread. Rerun the [commands in the README](../README.md) to check a new implementation.
 
 ## Phase after a full cycle

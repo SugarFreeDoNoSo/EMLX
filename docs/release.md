@@ -1,5 +1,7 @@
 # Primera versión experimental de CPU
 
+[Hoja de ruta](../ROADMAP.md)
+
 [OpenSpec](../openspec/changes/add-batched-rotation/tasks.md) · [M11](batch.md) · [Protocolo T](../benchmarks/MATRIX.md)
 
 ## Identidad aprobada por el propietario
