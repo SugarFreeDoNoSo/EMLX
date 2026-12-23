@@ -1,6 +1,6 @@
 # EMLX
 
-[Python CPU · 0.1.1.dev2](docs/python.md) · [OpenSpec](openspec/roadmap.md)
+[Python CPU · 0.1.1.dev3](docs/python.md) · [rotate_backward](docs/backward.md) · [OpenSpec](openspec/roadmap.md)
 
 [English](README.md) · [Hitos](ROADMAP.md) · [Diseño](docs/architecture.md) · [Colaboración](CONTRIBUTING.md) · [Apoyo](SUPPORT.md)
 

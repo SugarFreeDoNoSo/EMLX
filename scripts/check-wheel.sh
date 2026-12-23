@@ -11,4 +11,5 @@ env/bin/python -I -m pip check
 env/bin/python -I -m unittest discover -s "$root/python/tests" -v
 env/bin/python -I "$root/examples/rotation.py"
 env/bin/python -I "$root/examples/chunks.py"
-python -m mypy --strict --python-executable env/bin/python "$root/python/tests/typing_contract.py" "$root/examples/chunks.py"
+env/bin/python -I "$root/examples/backward.py"
+python -m mypy --strict --python-executable env/bin/python "$root/python/tests/typing_contract.py" "$root/examples/backward.py" "$root/examples/chunks.py"
