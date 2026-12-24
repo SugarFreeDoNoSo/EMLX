@@ -2,6 +2,12 @@
 
 Experimental CPU recurrence library for NumPy backed by Rust. Shared decay and angle, independent streams and a manual reverse pass. Apache-2.0 allows commercial use subject to the license terms.
 
+Installation template for a future release only. Replace the placeholder after verifying the published version on PyPI.
+
+```bash
+python -m pip install --only-binary=:all: "eml-recurrence==<VERIFIED_PUBLISHED_VERSION>"
+```
+
 ```python
 import numpy as np
 from eml_recurrence import batch, training

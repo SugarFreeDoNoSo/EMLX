@@ -27,7 +27,7 @@ Para los tres nombres con 404, la página de proyecto devolvió HTTP 200 con Cli
 
 Nueva comprobación del nombre elegido en PyPI y TestPyPI. Tanto el JSON como el índice simple con guion y guion bajo devolvieron 404. Ambas páginas de proyecto devolvieron Client Challenge. El import evita los espacios eml y emlx. La consulta no descarta otros paquetes que instalen el mismo módulo, nombres protegidos o marcas.
 
-El [workflow de verificación](../.github/workflows/native-matrix.yml) solo compila y prueba. La [matriz](../openspec/changes/add-cpu-sgd/matrix.json) especifica los 20 destinos y 40 instalaciones. Ningún job obtiene permiso OIDC ni sube al registro. La matriz sigue pendiente hasta disponer de evidencia por destino.
+El [workflow de verificación](../.github/workflows/native-matrix.yml) compila, prueba y conserva artefactos de CI. La [matriz](../openspec/changes/add-cpu-sgd/matrix.json) especifica los 20 destinos y 40 instalaciones. Ningún job obtiene permiso OIDC ni sube al registro. La matriz sigue pendiente hasta disponer de evidencia por destino.
 
 Una vez verificados los destinos, el propietario debe confirmar sus cuentas en ambos registros y la versión, activar 2FA y revisar los entornos protegidos. Para proyectos nuevos, usar un publicador pendiente desde las opciones de [TestPyPI](https://test.pypi.org/manage/account/publishing/) y después [PyPI](https://pypi.org/manage/account/publishing/). Valores previstos, sujetos a revisión antes de crear los workflows de publicación.
 
@@ -58,3 +58,28 @@ python scripts/verify_wheel.py dist
 maturin sdist -o dist
 bash scripts/rebuild-sdist.sh dist/*.tar.gz
 ```
+
+## Custodia
+
+El [cambio OpenSpec](../openspec/changes/gate-tested-artifacts/design.md) depende de la reproducibilidad Windows y de la matriz M10. El sdist canónico de Linux se comprueba dos veces. Cada destino conserva además su propia comparación de fuentes. Se instala el primer wheel del archivo canónico fuera del checkout con ambos pines de NumPy y se compara con una segunda compilación. El recibo registra el SHA de Git, el hash del sdist y el del primer wheel antes de instalar. El colector comprueba los recibos y las etiquetas de todos los destinos.
+
+Los artefactos individuales son evidencia parcial. Solo usar el conjunto candidate del run completo, con 20 wheels, un sdist y manifest.json. Retención solicitada de 14 días. Si expira o cambia el código, repetir toda la validación. Un PR verifica el SHA de combinación de GitHub y sirve para revisión. Para distribuir se necesita una ejecución verde de la revisión aprobada en una referencia protegida, con sus demás controles verdes. Registrar URL del run, SHA completo y SHA-256 del manifiesto desde el resumen de CI por separado. No obtener el hash de confianza del propio paquete descargado.
+
+Con CPython 3.12, packaging y PyYAML en la revisión de confianza, ejecutar desde la raíz. Descomprimir el conjunto en un directorio vacío llamado candidate. Sustituir los marcadores por los valores revisados.
+
+```bash
+python -m unittest discover -s scripts -p test_artifacts.py -v
+SOURCE_SHA='<SHA_DE_LA_REVISION>'
+MANIFEST_SHA='<SHA256_DEL_RESUMEN>'
+python scripts/artifacts.py verify "$MANIFEST_SHA" candidate "$SOURCE_SHA"
+```
+
+Tras autorización independiente de staging, entregar solo los 21 archivos enumerados al futuro publicador de TestPyPI. Obtener una respuesta nueva del índice oficial para la versión exacta, fuera de candidate. El siguiente control local lee esa respuesta sin autenticarla por sí mismo.
+
+```bash
+VERSION='<VERSION_APROBADA>'
+curl -fsS "https://test.pypi.org/pypi/eml-recurrence/$VERSION/json" -o staging.json
+python scripts/artifacts.py promote-check "$MANIFEST_SHA" staging.json candidate "$SOURCE_SHA"
+```
+
+Exigir nombres, tamaños y hashes idénticos sin archivos retirados. Descargar y verificar los bytes de staging contra el manifiesto y repetir las instalaciones externas por plataforma según las condiciones anteriores. Con aprobación posterior, volver a verificar y entregar a PyPI los mismos 21 archivos originales, sin recompilar, editar o subir el manifiesto. Reconciliar también el JSON de producción. Estos comandos no publican. La plantilla de instalación de [PACKAGE.md](../PACKAGE.md) requiere una versión publicada verificada.
