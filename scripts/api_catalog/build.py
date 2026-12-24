@@ -35,7 +35,7 @@ def catalog(lib, cache):
         key = names[n]
         phase, category = classify(key)
         audience = scopes[n]
-        status, target, reason, evidence = mapping(key, audience, phase)
+        status, target, reason, evidence = mapping(key, audience, phase, n)
         rows.append(dict(library=lib, version=SOURCES[lib][0], name=n, kind=kinds[n],
                          origin="runtime" if role in EXTRA else "sphinx", role=role,
                          source=url or f"wheel:{lib}=={SOURCES[lib][0]}#{n}",

@@ -55,6 +55,8 @@ fn rotate64<'py>(
 
 #[pymodule]
 fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
+    module.add_function(wrap_pyfunction!(add32, module)?)?;
+    module.add_function(wrap_pyfunction!(add64, module)?)?;
     register_batch(module)?;
     register_scalar(module)
 }
@@ -227,4 +229,26 @@ fn batch_reverse64<'py>(
         g.dtau,
         g.domega,
     ))
+}
+
+#[pyfunction]
+fn add32<'py>(
+    py: Python<'py>,
+    x: PyReadonlyArray1<'py, f32>,
+    y: PyReadonlyArray1<'py, f32>,
+) -> PyResult<Bound<'py, PyArray1<f32>>> {
+    let values = emlx_core::add(x.as_slice()?, y.as_slice()?)
+        .ok_or_else(|| PyValueError::new_err("unequal lengths"))?;
+    Ok(values.into_pyarray(py))
+}
+
+#[pyfunction]
+fn add64<'py>(
+    py: Python<'py>,
+    x: PyReadonlyArray1<'py, f64>,
+    y: PyReadonlyArray1<'py, f64>,
+) -> PyResult<Bound<'py, PyArray1<f64>>> {
+    let values = emlx_core::add(x.as_slice()?, y.as_slice()?)
+        .ok_or_else(|| PyValueError::new_err("unequal lengths"))?;
+    Ok(values.into_pyarray(py))
 }

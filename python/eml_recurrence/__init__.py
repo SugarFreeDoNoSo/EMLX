@@ -9,7 +9,7 @@ from numpy.typing import NDArray
 from . import _native
 
 __version__ = version("eml-recurrence")
-__all__ = ["rotate", "rotate_backward", "RotationGrad"]
+__all__ = ["rotate", "rotate_backward", "RotationGrad", "add"]
 _T = TypeVar("_T", np.float32, np.float64)
 _Real: TypeAlias = float | np.integer[Any] | np.floating[Any]
 _State: TypeAlias = tuple[_Real, _Real] | list[_Real] | NDArray[np.integer[Any] | np.floating[Any]]
@@ -154,3 +154,29 @@ def rotate_backward(
         _state(initial), _state(terminal, "terminal"),
     )
     return RotationGrad(*result)
+
+
+def add(x: NDArray[_T], y: NDArray[_T]) -> NDArray[_T]:
+    """Sum equal-shaped CPU arrays into a fresh writable ndarray.
+
+    Both inputs must be plain aligned C-contiguous ndarrays of the same
+    native float32 or float64 dtype. Empty and rank-zero arrays are valid.
+    Raises TypeError for unsupported types and ValueError for shape or layout.
+    No broadcasting, casting, output argument or input mutation.
+    """
+    for operand in (x, y):
+        if type(operand) is not np.ndarray:
+            raise TypeError("expected plain numpy.ndarray operands")
+        if operand.dtype not in (np.dtype("float32"), np.dtype("float64")):
+            raise TypeError("expected native float32 or float64")
+        if not operand.flags.c_contiguous or not operand.flags.aligned:
+            raise ValueError("operands must be C-contiguous and aligned")
+    if x.dtype != y.dtype:
+        raise TypeError("operands must have the same dtype")
+    if x.shape != y.shape:
+        raise ValueError("operands must have the same shape")
+    kernel = cast(
+        Callable[[NDArray[_T], NDArray[_T]], NDArray[_T]],
+        _native.add32 if x.dtype == np.float32 else _native.add64,
+    )
+    return kernel(x.reshape(-1), y.reshape(-1)).reshape(x.shape)

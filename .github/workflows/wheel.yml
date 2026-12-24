@@ -33,3 +33,12 @@ jobs:
           name: cpu-wheel
           path: dist/*.whl
           if-no-files-found: error
+      - name: P1 installed wheel against CPU references
+        run: |
+          python -m unittest discover -s scripts/api_catalog -p test_catalog.py
+          python -m venv "$RUNNER_TEMP/p1"
+          source "$RUNNER_TEMP/p1/bin/activate"
+          python -m pip install dist/*.whl numpy==2.3.0
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.8.0+cpu
+          cd "$RUNNER_TEMP"
+          python -I "$GITHUB_WORKSPACE/scripts/check_add.py"

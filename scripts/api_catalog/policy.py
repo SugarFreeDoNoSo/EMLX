@@ -154,9 +154,14 @@ REASONS = {
 }
 
 
-def mapping(name, audience, phase):
+def mapping(name, audience, phase, spelling):
     if audience in REASONS:
         return "no_aplicable", "", REASONS[audience], ""
+    if spelling in ("numpy.add", "torch.add", "torch.Tensor.add"):
+        return ("parcial", "eml_recurrence.add",
+                "Suma funcional CPU FP32/64 de arrays NumPy de igual forma, sin promoción, "
+                "broadcasting, out, alpha ni método Tensor",
+                "python/tests/test_add.py|scripts/check_add.py")
     if name in ("torch.optim.SGD", "torch.optim.SGD.step"):
         return ("parcial", "eml_recurrence.training.sgd_step",
                 "Solo SGD sin momentum para tau y omega, sin clase ni grupos de parámetros",
