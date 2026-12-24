@@ -116,3 +116,15 @@ where
 }
 mod batch;
 pub use batch::BatchGrad;
+
+/// Add corresponding elements, rejecting unequal lengths before allocation.
+pub fn add<T: Copy + Add<Output = T>>(x: &[T], y: &[T]) -> Option<Vec<T>> {
+    (x.len() == y.len()).then(|| x.iter().zip(y).map(|(&a, &b)| a + b).collect())
+}
+
+#[test]
+fn addition_checks_lengths() {
+    assert_eq!(add(&[1.0_f32], &[2.0]), Some(vec![3.0]));
+    assert_eq!(add::<f64>(&[], &[]), Some(vec![]));
+    assert_eq!(add(&[1.0_f64], &[2.0, 3.0]), None);
+}

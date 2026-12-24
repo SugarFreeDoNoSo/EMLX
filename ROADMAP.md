@@ -56,6 +56,8 @@ Las 10 117 familias documentadas y las 6 606 adicionales detectadas por introspe
 
 ### P1 · Tensores y arrays
 
+En revisión en esta rama, [suma en CPU](docs/add.md) con [OpenSpec](openspec/changes/add-p1-sum/tasks.md). Tres correspondencias parciales con una operación funcional. Quedan pendientes las variantes y la paridad completa.
+
 Partir de M4 y M11. Introducir almacenamiento, vistas y propiedad de memoria, tipos, promoción, strides, indexación, difusión, ejes y reducción. Después cubrir máscaras, generadores y semántica de mutación. Empezar por array, tensor, reshape, add y sum con casos de longitud cero, NaN, no contiguos y parámetros out. Comparar por separado NumPy y PyTorch donde difieran. Exigir resultados, tipo, forma, errores y aliasing reproducibles.
 
 <a id="p2"></a>

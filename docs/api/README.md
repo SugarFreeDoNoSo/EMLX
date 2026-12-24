@@ -2,18 +2,18 @@
 
 [Prioridades P1–P6](../../ROADMAP.md#superficie-pública-de-python) · [Métricas por categoría](metrics.csv) · [Fuentes y módulos](sources.json) · [Relaciones entre nombres](aliases.csv.gz)
 
-Este corte compara la superficie Python con eml-recurrence dev6 de [89d8002e](https://github.com/SugarFreeDoNoSo/EMLX/commit/89d8002ed40f68a4e07f7b53073b7d325a1d2ea7). Cubre todos los registros del dominio Python de los tres inventarios fijados. Documentación, exportaciones y objetos disponibles en ejecución son conjuntos distintos. Las cifras no demuestran que se haya descubierto cada función pública posible.
+La base del inventario compara la superficie Python con eml-recurrence dev6 de [89d8002e](https://github.com/SugarFreeDoNoSo/EMLX/commit/89d8002ed40f68a4e07f7b53073b7d325a1d2ea7). Cubre todos los registros del dominio Python de los tres inventarios fijados. Documentación, exportaciones y objetos disponibles en ejecución son conjuntos distintos. Las cifras no demuestran que se haya descubierto cada función pública posible.
 
 ## Lectura rápida
 
 | CSV comprimido | Registros py | Nombres invocables documentados | Familias documentadas | Familias ampliadas | Sin resolver entre representantes | Completas | Parciales |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| [NumPy](numpy.csv.gz) | 2695 | 2247 | 2065 | 2266 | 133 | 0 | 0 |
+| [NumPy](numpy.csv.gz) | 2695 | 2247 | 2065 | 2266 | 133 | 0 | 1 |
 | [SciPy](scipy.csv.gz) | 4666 | 4025 | 4004 | 7050 | 0 | 0 | 0 |
-| [PyTorch](torch.csv.gz) | 5982 | 4528 | 4048 | 7407 | 24 | 0 | 2 |
-| Total | 13343 | 10800 | 10117 | 16723 | 157 | 0 | 2 |
+| [PyTorch](torch.csv.gz) | 5982 | 4528 | 4048 | 7407 | 24 | 0 | 4 |
+| Total | 13343 | 10800 | 10117 | 16723 | 157 | 0 | 5 |
 
-16 721 familias pendientes. Las dos parciales son la clase torch.optim.SGD y su método step. La [prueba de M10](../../python/tests/test_training.py) y sus [trayectorias](../../benchmarks/training/README.md) demuestran únicamente la regla sin momentum para dos parámetros de una rotación. No existe compatibilidad con la clase, grupos arbitrarios, su estado ni la interfaz step de PyTorch. La API de arrays pertenece a NumPy y validar contra otra biblioteca no implementa su API. Por ello el numerador de paridad completa es cero.
+16 718 familias pendientes. En esta rama, [la suma P1](../add.md) cubre parcialmente numpy.add, torch.add y torch.Tensor.add. Los alias no reciben esa evidencia. Las otras dos parciales son la clase torch.optim.SGD y su método step. La [prueba de M10](../../python/tests/test_training.py) y sus [trayectorias](../../benchmarks/training/README.md) demuestran únicamente la regla sin momentum para dos parámetros de una rotación. No existe compatibilidad con la clase, grupos arbitrarios, su estado ni la interfaz step de PyTorch. La API de arrays pertenece a NumPy y validar contra otra biblioteca no implementa su API. Por ello el numerador de paridad completa es cero.
 
 ## Consultar sin instalar las bibliotecas
 
@@ -28,7 +28,7 @@ python scripts/api_catalog/query.py --status parcial --unique
 python -m unittest discover -s scripts/api_catalog -v
 ```
 
-Cada fila contiene library, version, name, kind, origin, role, source, resolved, scope, canonical, aliases, counted, category, phase, milestone, status, equivalent, reason, evidence y los cuatro ejes api, precision, backend y performance. Los campos vacíos de equivalencia y evidencia indican que no hay correspondencia ni pruebas acreditadas. Los ejes unverified se refieren al contrato completo. No niegan las pruebas acotadas de M10.
+Cada fila contiene library, version, name, kind, origin, role, source, resolved, scope, canonical, aliases, counted, category, phase, milestone, status, equivalent, reason, evidence y los cuatro ejes api, precision, backend y performance. Los campos vacíos de equivalencia y evidencia indican que no hay correspondencia ni pruebas acreditadas. Los ejes unverified se refieren al contrato completo. No niegan las pruebas acotadas de M10 y P1.
 
 - **Documentado.** scope=documented incluye funciones, métodos, clases, excepciones y datos o atributos invocables. El rol Sphinx se conserva incluso si el tipo cambia, por ejemplo numpy.add es una ufunc registrada como dato. Se incluyen los métodos especiales documentados y los métodos de resultados públicos de scipy.stats._result_classes. Una ruta documentada no resuelta sigue contándose si el rol declara un invocable.
 - **Ampliación.** scope=supplement incorpora objetos invocables de __all__ en módulos indexados cargados y métodos públicos definidos en las clases descubiertas. También añade métodos heredados de distribuciones scipy.stats, distinguiendo receptores como norm y gamma. No expande la tabla repetida de métodos en constructores Tensor heredados por dtype de PyTorch. Los métodos explícitamente documentados permanecen. No se invoca la función catalogada para determinar su semántica.

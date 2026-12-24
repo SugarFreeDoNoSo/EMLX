@@ -22,3 +22,9 @@ from eml_recurrence import batch
 
 streams: NDArray[np.float32] = batch.rotate(x32.reshape(1, 1, -1), tau=4, omega=0)
 adjoints: RotationGrad[np.float32] = batch.rotate_backward(streams, streams, tau=4, omega=0)
+
+from eml_recurrence import add
+
+sum32: NDArray[np.float32] = add(x32, x32)
+sum64: NDArray[np.float64] = add(x64, x64)
+add(x32, x64)  # type: ignore[type-var]

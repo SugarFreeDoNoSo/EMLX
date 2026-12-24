@@ -101,6 +101,16 @@ class Catalog(unittest.TestCase):
         self.assertEqual(self.rows["numpy"]["numpy.add"]["kind"], "callable_data")
         self.assertEqual(self.rows["torch"]["torch.optim.SGD"]["status"], "parcial")
 
+    def test_partial_add(self):
+        names = {r["name"] for items in self.rows.values() for r in items.values()
+                 if r["equivalent"] == "eml_recurrence.add"}
+        self.assertEqual(names, {"numpy.add", "torch.add", "torch.Tensor.add"})
+        for name in names:
+            row = self.rows[name.split(".")[0]][name]
+            self.assertEqual(row["status"], "parcial")
+            self.assertEqual(row["counted"], "1")
+            self.assertEqual(row["api"], "unverified")
+
     def test_cli(self):
         cmd = [sys.executable, query.__file__, "torch.cat", "--aliases", "--library", "torch"]
         lines = subprocess.check_output(cmd, text=True).splitlines()

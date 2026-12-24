@@ -9,7 +9,7 @@ from eml_recurrence import rotate
 
 class ContractTests(unittest.TestCase):
     def test_public_surface(self):
-        self.assertEqual(api.__all__, ["rotate", "rotate_backward", "RotationGrad"])
+        self.assertEqual(api.__all__, ["rotate", "rotate_backward", "RotationGrad", "add"])
         self.assertEqual(list(inspect.signature(rotate).parameters), ["x", "tau", "omega", "initial"])
         with self.assertRaises(TypeError):
             rotate(np.zeros(1), 1, 0)
