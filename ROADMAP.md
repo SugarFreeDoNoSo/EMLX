@@ -28,3 +28,7 @@ La parte por lotes antes incluida en M1 y M4 pasa a M11. M7 cubre el operador y 
 En [06c90386](https://github.com/SugarFreeDoNoSo/EMLX/commit/06c903865440d8a3d7349ce0ea22f1cb16427679) pasaron cuatro trabajos. [CPU checks](https://github.com/SugarFreeDoNoSo/EMLX/actions/runs/51158727109) verificó Rust y las referencias en Ubuntu y macOS. [Local CPU wheel](https://github.com/SugarFreeDoNoSo/EMLX/actions/runs/51158726623) verificó empaquetado e instalación en Ubuntu. El [gradiente de referencia](tests/test_scan.py) corresponde al scan de Python. La extensión dev2 solo ofrece forward en CPU.
 
 Para cambiar un estado, enlazar el commit, las instrucciones reproducibles y el informe de errores. Mantener la [matriz](benchmarks/MATRIX.md) como fuente única de los protocolos G, C, T y D.
+
+### Distribución experimental después de M10 y M11
+
+En revisión en esta rama. El [control de artefactos](openspec/changes/gate-tested-artifacts/tasks.md) requiere 20 wheels probados desde el mismo sdist, 40 instalaciones limpias y un manifiesto ligado al SHA. Faltan la evidencia completa del candidato y las autorizaciones separadas de [staging y producción](docs/release.md#custodia). La ampliación de operaciones es independiente.

@@ -9,6 +9,13 @@ on:
       - scripts/wheel_diff.py
       - scripts/test_wheel_diff.py
       - Cargo.lock
+      - Cargo.toml
+      - PACKAGE.md
+      - LICENSE
+      - examples/**
+      - openspec/changes/add-cpu-sgd/matrix.json
+      - scripts/artifacts.py
+      - scripts/test_artifacts.py
       - pyproject.toml
   workflow_dispatch:
 permissions:
@@ -17,7 +24,39 @@ env:
   SOURCE_DATE_EPOCH: '1798040704'
   MACOSX_DEPLOYMENT_TARGET: '11.0'
 jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    outputs:
+      digest: ${{ steps.build.outputs.digest }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - id: build
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          rustup toolchain install 1.89.0 --profile minimal
+          rustup default 1.89.0
+          python -m pip install maturin==1.17.0 twine pyyaml packaging
+          python -m unittest discover -s scripts -p test_artifacts.py -v
+          maturin sdist -o archives
+          maturin sdist -o repeat
+          cmp archives/*.tar.gz repeat/*.tar.gz
+          twine check --strict archives/*.tar.gz
+          echo "digest=$(sha256sum archives/*.tar.gz | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: canonical
+          path: archives/*.tar.gz
+          if-no-files-found: error
+          retention-days: 14
   native:
+    needs: archive
+    env:
+      ARCHIVE_SHA: ${{ needs.archive.outputs.digest }}
     strategy:
       fail-fast: false
       max-parallel: 5
@@ -36,6 +75,10 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: canonical
+          path: canonical
       - name: Build and compare source archives
         run: |
           rustup toolchain install 1.89.0 --profile minimal
@@ -45,8 +88,10 @@ jobs:
           maturin sdist -o repeat
           cmp archives/*.tar.gz repeat/*.tar.gz
           twine check --strict archives/*.tar.gz
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python -c 'import hashlib, pathlib, sys; sys.exit(hashlib.sha256(pathlib.Path(sys.argv[1]).read_bytes()).hexdigest() != sys.argv[2])' canonical/*.tar.gz "$ARCHIVE_SHA"
           mkdir source
-          tar -xzf archives/*.tar.gz -C source --strip-components=1
+          tar -xzf canonical/*.tar.gz -C source --strip-components=1
       - name: Windows toolchain and diagnostic tests
         if: runner.os == 'Windows'
         run: |
@@ -62,7 +107,7 @@ jobs:
             (cd source && maturin build --locked --release -i python -o wheels)
             mv source "$pass"
             mkdir source
-            tar -xzf archives/*.tar.gz -C source --strip-components=1
+            tar -xzf canonical/*.tar.gz -C source --strip-components=1
           done
           python -m pip hash control{1,2}/wheels/*.whl
           python -c 'from scripts.wheel_diff import compare, Path, sys; compare(*map(Path, sys.argv[1:]))' control{1,2}/wheels/*.whl
@@ -86,6 +131,8 @@ jobs:
       - name: Verify wheel outside checkout
         run: |
           twine check --strict source/wheels/*.whl
+          printf '%s\n' "$GITHUB_SHA" "$ARCHIVE_SHA" > receipt.txt
+          python -c 'import hashlib, pathlib, sys; print(hashlib.sha256(pathlib.Path(sys.argv[1]).read_bytes()).hexdigest())' source/wheels/*.whl >> receipt.txt
           python scripts/verify_wheel.py source/wheels
           case "$RUNNER_OS" in
             Linux) pip install auditwheel && auditwheel show source/wheels/*.whl ;;
@@ -96,7 +143,7 @@ jobs:
         run: |
           mv source first
           mkdir source
-          tar -xzf archives/*.tar.gz -C source --strip-components=1
+          tar -xzf canonical/*.tar.gz -C source --strip-components=1
       - name: Repeat Linux wheel
         if: runner.os == 'Linux'
         uses: PyO3/maturin-action@v1
@@ -115,4 +162,40 @@ jobs:
           python -m pip hash first/wheels/*.whl source/wheels/*.whl
           python scripts/wheel_diff.py first/wheels/*.whl source/wheels/*.whl && diagnostic=0 || diagnostic=$?
           cmp first/wheels/*.whl source/wheels/*.whl
-          exit "$diagnostic"
+          test "$diagnostic" = 0
+          mkdir tested
+          cp first/wheels/*.whl receipt.txt tested/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tested-${{ matrix.os }}-${{ matrix.python }}
+          path: tested/
+          if-no-files-found: error
+          retention-days: 14
+  collect:
+    needs: [archive, native]
+    runs-on: ubuntu-24.04
+    env:
+      ARCHIVE_SHA: ${{ needs.archive.outputs.digest }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          path: incoming
+      - name: Check all tested files and record independent digest
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python -m pip install packaging
+          digest=$(python scripts/artifacts.py collect incoming "$ARCHIVE_SHA" candidate "$GITHUB_SHA")
+          python scripts/artifacts.py verify "$digest" candidate "$GITHUB_SHA"
+          echo "Source $GITHUB_SHA · manifest SHA-256 $digest" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: candidate-${{ github.sha }}
+          path: candidate/
+          if-no-files-found: error
+          retention-days: 14
