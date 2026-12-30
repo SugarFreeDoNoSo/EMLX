@@ -1,0 +1,16 @@
+{
+  "publish": false,
+  "numpy_by_cpython": {
+    "3.10": ["1.26.0", "2.2.6"],
+    "3.11": ["1.26.0", "2.3.5"],
+    "3.12": ["1.26.0", "2.3.5"],
+    "3.13": ["2.1.0", "2.3.5"],
+    "3.14": ["2.3.3", "2.3.5"]
+  },
+  "platforms": [
+    ["ubuntu-24.04", "x86_64-unknown-linux-gnu", "manylinux_2_28_x86_64", "auditwheel show"],
+    ["macos-15", "aarch64-apple-darwin", "macosx_11_0_arm64", "delocate-listdeps"],
+    ["macos-15-intel", "x86_64-apple-darwin", "macosx_11_0_x86_64", "delocate-listdeps"],
+    ["windows-2022", "x86_64-pc-windows-msvc", "win_amd64", "delvewheel show"]
+  ]
+}

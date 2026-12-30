@@ -21,7 +21,7 @@ class WheelTests(unittest.TestCase):
             print(path)
             self.assertTrue(path.is_relative_to(Path(sys.prefix).resolve()))
         self.assertEqual(api.__version__, dist.version)
-        self.assertEqual(dist.version, "0.1.1.dev4")
+        self.assertEqual(dist.version, "0.1.1.dev5")
         self.assertEqual(dist.metadata["License-Expression"], "Apache-2.0")
         self.assertTrue(any(str(p).endswith("/licenses/LICENSE") for p in dist.files))
         print(dist.name, dist.version, "Apache-2.0", sys.version, np.__version__)
