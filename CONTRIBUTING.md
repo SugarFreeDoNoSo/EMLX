@@ -4,7 +4,7 @@ Contributions in English or Spanish are welcome. To start, run either [reference
 
 1. For a new backend or a public API change, open an issue describing the use case and proposed test. For a small fix, open a pull request directly.
 2. Include a minimal reproduction and a test for any numerical change. If an operation changes precision, report both absolute and relative errors.
-3. For performance claims, follow the [measurement protocol](ROADMAP.md). Include failures and the baseline.
+3. For performance claims, follow the [measurement protocol](benchmarks/MATRIX.md). Include failures and the baseline.
 4. Remove credentials and private data from logs. Keep large weights and datasets outside Git. Document their provenance and license if required for reproduction.
 
 ## Working together
