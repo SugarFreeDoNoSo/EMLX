@@ -1,6 +1,6 @@
 # Matriz propuesta de validación y medición
 
-**Estado — [G validado en dev3](../docs/backward.md). C, T y D pendientes.** Los únicos tiempos existentes están en los [controles históricos](README.md). El [registro de hitos](../ROADMAP.md) separa la evidencia por etapa.
+**Estado — [G validado en dev3](../docs/backward.md). [C medido con enmienda](native/README.md). T y D pendientes.** C conserva llamadas individuales pareadas y añade grupos con divisores independientes por lado según el [diseño](../openspec/changes/measure-cpu-rotation/design.md). La regla original de grupos iguales sigue abajo para revisión. El [registro de hitos](../ROADMAP.md) separa la evidencia por etapa.
 
 ## Contrato común
 

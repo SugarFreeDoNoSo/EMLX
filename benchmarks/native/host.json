@@ -1,0 +1,34 @@
+{
+  "versions": {
+    "emlx-local-lab": "0.1.1.dev3",
+    "numpy": "2.3.5",
+    "torch": "2.16.0+cpu",
+    "threadpoolctl": "3.8.0",
+    "memray": "1.21.0",
+    "ninja": "1.13.2",
+    "lizard": "1.26.2"
+  },
+  "python": "3.12.16",
+  "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "ram": "10206448 kB",
+  "logical": 9,
+  "clock": "clock_gettime(CLOCK_MONOTONIC)",
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "lock_sha256": "eaf8fa486367ef96646c5ceb1e9a8347c0078bdcd1919e1bd9543142b31808fd",
+  "source": "109d66cf735e4b0d2a6dfbf24ff9cfc0605e2512",
+  "cold_ns": {
+    "emlx_local_lab": [
+      153012324,
+      110084990,
+      105979094
+    ],
+    "torch": [
+      1810258582,
+      1447113612,
+      1410673142
+    ]
+  },
+  "hourly_rate": null,
+  "billed_seconds": null
+}
