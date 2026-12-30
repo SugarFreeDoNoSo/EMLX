@@ -1,4 +1,4 @@
-//! NumPy boundary for a single real input stream.
+//! NumPy boundary for real input streams.
 #![forbid(unsafe_code)]
 
 use emlx_core::Rotation;
@@ -55,6 +55,18 @@ fn rotate64<'py>(
 
 #[pymodule]
 fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
+    register_batch(module)?;
+    register_scalar(module)
+}
+
+fn register_batch(module: &Bound<'_, PyModule>) -> PyResult<()> {
+    module.add_function(wrap_pyfunction!(batch32, module)?)?;
+    module.add_function(wrap_pyfunction!(batch64, module)?)?;
+    module.add_function(wrap_pyfunction!(batch_reverse32, module)?)?;
+    module.add_function(wrap_pyfunction!(batch_reverse64, module)?)
+}
+
+fn register_scalar(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(backward32, module)?)?;
     module.add_function(wrap_pyfunction!(backward64, module)?)?;
     module.add_function(wrap_pyfunction!(rotate32, module)?)?;
@@ -132,4 +144,87 @@ fn backward64<'py>(
         initial,
         terminal,
     )
+}
+fn batch_error() -> PyErr {
+    PyValueError::new_err("incompatible stream lengths")
+}
+#[pyfunction]
+fn batch32<'py>(
+    py: Python<'py>,
+    x: PyReadonlyArray1<'py, f32>,
+    tau: f64,
+    omega: f64,
+    initial: PyReadonlyArray2<'py, f32>,
+) -> PyResult<Bound<'py, PyArray1<f32>>> {
+    let r = coefficients(tau, omega)?.to_f32();
+    let out = r
+        .trace_batch(x.as_slice()?, rows(&initial)?)
+        .ok_or_else(batch_error)?;
+    Ok(out.into_flattened().into_pyarray(py))
+}
+#[pyfunction]
+fn batch_reverse32<'py>(
+    py: Python<'py>,
+    states: PyReadonlyArray2<'py, f32>,
+    grad: PyReadonlyArray2<'py, f32>,
+    tau: f64,
+    omega: f64,
+    initial: PyReadonlyArray2<'py, f32>,
+    terminal: PyReadonlyArray2<'py, f32>,
+) -> PyResult<Grad<'py, f32>> {
+    let r = coefficients(tau, omega)?.to_f32();
+    let g = r
+        .backward_batch(
+            rows(&states)?,
+            rows(&grad)?,
+            rows(&initial)?,
+            rows(&terminal)?,
+        )
+        .ok_or_else(batch_error)?;
+    Ok((
+        g.dx.into_pyarray(py),
+        g.dinitial.into_flattened().into_pyarray(py),
+        g.dtau,
+        g.domega,
+    ))
+}
+#[pyfunction]
+fn batch64<'py>(
+    py: Python<'py>,
+    x: PyReadonlyArray1<'py, f64>,
+    tau: f64,
+    omega: f64,
+    initial: PyReadonlyArray2<'py, f64>,
+) -> PyResult<Bound<'py, PyArray1<f64>>> {
+    let r = coefficients(tau, omega)?;
+    let out = r
+        .trace_batch(x.as_slice()?, rows(&initial)?)
+        .ok_or_else(batch_error)?;
+    Ok(out.into_flattened().into_pyarray(py))
+}
+#[pyfunction]
+fn batch_reverse64<'py>(
+    py: Python<'py>,
+    states: PyReadonlyArray2<'py, f64>,
+    grad: PyReadonlyArray2<'py, f64>,
+    tau: f64,
+    omega: f64,
+    initial: PyReadonlyArray2<'py, f64>,
+    terminal: PyReadonlyArray2<'py, f64>,
+) -> PyResult<Grad<'py, f64>> {
+    let r = coefficients(tau, omega)?;
+    let g = r
+        .backward_batch(
+            rows(&states)?,
+            rows(&grad)?,
+            rows(&initial)?,
+            rows(&terminal)?,
+        )
+        .ok_or_else(batch_error)?;
+    Ok((
+        g.dx.into_pyarray(py),
+        g.dinitial.into_flattened().into_pyarray(py),
+        g.dtau,
+        g.domega,
+    ))
 }
