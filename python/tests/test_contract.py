@@ -3,8 +3,8 @@ import unittest
 
 import numpy as np
 
-import emlx_local_lab as api
-from emlx_local_lab import rotate
+import eml_recurrence as api
+from eml_recurrence import rotate
 
 
 class ContractTests(unittest.TestCase):

@@ -1,12 +1,12 @@
-# EMLX · integración local 0.1.1.dev5
+# EMLX · integración local 0.1.1.dev6
 
-EMLX es un nombre de trabajo independiente de BMLX, EMLLM y Apple MLX. El nombre provisional emlx-local-lab no implica disponibilidad en registros. Código Apache-2.0. Sin publicación. [API por lotes](batch.md).
+EMLX es un nombre de trabajo independiente de BMLX, EMLLM y Apple MLX. El propietario eligió eml-recurrence. Desde dev6 usa import eml_recurrence en un entorno nuevo. No se ofrece alias de emlx_local_lab. Código Apache-2.0. Sin publicación. [API por lotes](batch.md).
 
 ## Capas y dependencias
 
 - El workspace conserva emlx-core 0.1.0 en crates/emlx-core. Su única dependencia es la biblioteca estándar. Para trabajar sin Python usa cargo test -p emlx-core --locked.
 - crates/emlx-python enlaza ese núcleo con PyO3 y rust-numpy. Solo esta capa traduce objetos y excepciones y recorre el vector desde Rust. Cargo.lock fija las dependencias.
-- python/emlx_local_lab valida el contrato público. Solo requiere NumPy en ejecución. python/tests verifica el wheel instalado y examples contiene el ejemplo mínimo.
+- python/eml_recurrence valida el contrato público. Solo requiere NumPy en ejecución. python/tests verifica el wheel instalado y examples contiene el ejemplo mínimo.
 - reference y tests contienen el modelo matemático y sus pruebas originales. Sus gradientes pertenecen al experimento Python. Ninguna de estas carpetas se importa en el paquete.
 - benchmarks conserva resultados históricos de 0.1.0 y herramientas opcionales. Se separaron las funciones de paridad y muestreo de paired_case para cumplir CCN. No se volvieron a medir tiempos ni se validó PyTorch en este hito.
 - openspec/changes/add-cpu-wheel contiene la especificación. [Próximos hitos](../openspec/roadmap.md). Los workflows comprueban referencias y wheel por separado. El artefacto de CI queda en el workflow, sin publicar en registros.
@@ -16,12 +16,12 @@ EMLX es un nombre de trabajo independiente de BMLX, EMLLM y Apple MLX. El nombre
 Con CPython 3.12 sobre Linux x86-64 con glibc 2.34 o posterior, desde la carpeta del wheel descargado y en un entorno virtual nuevo:
 
 ```sh
-python -m pip install ./emlx_local_lab-0.1.1.dev5-cp312-cp312-manylinux_2_34_x86_64.whl
+python -m pip install ./eml_recurrence-0.1.1.dev6-cp312-cp312-manylinux_2_34_x86_64.whl
 ```
 
 ```python
 import numpy as np
-from emlx_local_lab import rotate
+from eml_recurrence import rotate
 
 x = np.array([1, 0, 0], dtype=np.float32)
 y = rotate(x, tau=4096, omega=0.0005)
@@ -57,7 +57,7 @@ cargo test --workspace --locked
 cargo test --workspace --release --locked
 python -m unittest discover -s tests -v
 python scripts/complexity.py
-python -m mypy --strict python/emlx_local_lab
+python -m mypy --strict python/eml_recurrence
 maturin build --release --locked -o dist
 bash scripts/check-wheel.sh dist/*.whl numpy==2.5.5
 bash scripts/check-wheel.sh dist/*.whl numpy==1.26.4

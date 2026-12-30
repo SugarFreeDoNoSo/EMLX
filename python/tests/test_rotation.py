@@ -6,24 +6,24 @@ from importlib import metadata
 from pathlib import Path
 
 import numpy as np
-import emlx_local_lab as api
-from emlx_local_lab import rotate
+import eml_recurrence as api
+from eml_recurrence import rotate
 
 TYPES = (np.float32, np.float64)
 
 
 class WheelTests(unittest.TestCase):
     def test_install(self):
-        dist = metadata.distribution("emlx-local-lab")
+        dist = metadata.distribution("eml-recurrence")
         self.assertNotEqual(sys.prefix, sys.base_prefix)
         for module in (api, api._native):
             path = Path(module.__file__).resolve()
             print(path)
             self.assertTrue(path.is_relative_to(Path(sys.prefix).resolve()))
         self.assertEqual(api.__version__, dist.version)
-        self.assertEqual(dist.version, "0.1.1.dev5")
+        self.assertEqual(dist.version, "0.1.1.dev6")
         self.assertEqual(dist.metadata["License-Expression"], "Apache-2.0")
-        self.assertTrue(any(str(p).endswith("/licenses/LICENSE") for p in dist.files))
+        self.assertTrue(any(p.as_posix().endswith("/licenses/LICENSE") for p in dist.files))
         print(dist.name, dist.version, "Apache-2.0", sys.version, np.__version__)
 
     def test_complex_reference(self):

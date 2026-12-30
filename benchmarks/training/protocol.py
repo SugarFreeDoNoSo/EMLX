@@ -13,8 +13,8 @@ for var in ("OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "OMP_NUM_THREADS"):
 
 import numpy as np
 import torch
-import emlx_local_lab as api
-from emlx_local_lab import batch, training
+import eml_recurrence as api
+from eml_recurrence import batch, training
 
 START = (4., .43)
 SHAPES = [(1, 1, 2049), (1, 1, 257), (4, 32, 257), (1, 128, 257)]

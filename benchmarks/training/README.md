@@ -15,7 +15,9 @@ En T ambos motores redondean por igual en FP32 y acumulan en FP64. La última co
 
 training.sgd_step(x, target, tau=4., omega=.43, lr=.01) devuelve loss, dtau, domega y los nuevos tau y omega. Los tres primeros corresponden al estado previo. training.loss evalúa sin actualizar. X tiene forma (B,C,N) y target (B,C,N,2) con el [contrato de M11](../../docs/batch.md), N positivo, estado inicial cero. La pérdida suma ambos componentes al cuadrado y divide por 2BCN. El wheel usa los dos kernels Rust de M11 y NumPy para residuos y pérdida. El control usa PyTorch CPU, VJP manual y torch.optim.SGD sin momentum. Autograd solo participa en la comprobación inicial.
 
-## Reproducción de dev5 desde la raíz
+## Reproducción desde la raíz
+
+Los datos originales pertenecen a [dev5](https://github.com/SugarFreeDoNoSo/EMLX/commit/fe52ae43a4eb7ab35ecd76dc063f8d705db344d1). El código actual repite T con eml_recurrence de dev6.
 
 ```bash
 python -m venv .venv

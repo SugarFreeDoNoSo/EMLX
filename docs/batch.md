@@ -4,7 +4,7 @@ El submódulo batch de 0.1.1.dev4 añade dos funciones independientes de la [API
 
 ```python
 import numpy as np
-from emlx_local_lab import batch
+from eml_recurrence import batch
 
 x = np.ones((4, 32, 257), dtype=np.float32)
 h = batch.rotate(x, tau=6, omega=0.2)
@@ -36,7 +36,7 @@ cargo clippy --workspace --all-targets --locked -- -D warnings
 cargo test --workspace --locked
 cargo test --workspace --locked --release
 python scripts/complexity.py
-python -m mypy --strict python/emlx_local_lab
+python -m mypy --strict python/eml_recurrence
 openspec validate --changes --strict
 export SOURCE_DATE_EPOCH=1798040704
 maturin build --release --locked -o dist

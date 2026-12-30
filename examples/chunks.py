@@ -1,7 +1,7 @@
 """Continue from a NumPy row, keeping the previous state across empty chunks."""
 import numpy as np
 from numpy.typing import NDArray
-from emlx_local_lab import rotate
+from eml_recurrence import rotate
 
 x = np.arange(8, dtype=np.float32)
 state: NDArray[np.float32] = np.array([1.0, -0.25], dtype=np.float32)

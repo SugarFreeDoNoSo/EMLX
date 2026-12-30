@@ -4,7 +4,7 @@ Desde dev3, [rotate](python.md) admite un cálculo inverso separado en CPU. Usa 
 
 ```python
 import numpy as np
-from emlx_local_lab import rotate, rotate_backward
+from eml_recurrence import rotate, rotate_backward
 
 x = np.array([0.3, 0.6, -0.2], dtype=np.float64)
 h = rotate(x, tau=4, omega=0.43)

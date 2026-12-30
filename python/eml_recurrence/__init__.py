@@ -1,4 +1,4 @@
-"""Single-channel CPU rotation for NumPy."""
+"""CPU rotation for NumPy."""
 from dataclasses import dataclass
 from importlib.metadata import version
 from typing import Any, TypeAlias, TypeVar, cast, Callable, Generic
@@ -8,7 +8,7 @@ from numpy.typing import NDArray
 
 from . import _native
 
-__version__ = version("emlx-local-lab")
+__version__ = version("eml-recurrence")
 __all__ = ["rotate", "rotate_backward", "RotationGrad"]
 _T = TypeVar("_T", np.float32, np.float64)
 _Real: TypeAlias = float | np.integer[Any] | np.floating[Any]

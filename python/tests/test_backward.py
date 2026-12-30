@@ -4,7 +4,7 @@ import math
 import unittest
 
 import numpy as np
-from emlx_local_lab import rotate, rotate_backward
+from eml_recurrence import rotate, rotate_backward
 
 TAU = -1 / math.log(0.87)
 PARAMS = dict(tau=TAU, omega=0.43)
